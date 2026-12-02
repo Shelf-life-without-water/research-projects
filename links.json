@@ -25,7 +25,7 @@
   },
   "audio-encoder-project": {
     "label": "Audio encoder · Project page",
-    "target": "samp/"
+    "target": "stemmatching/"
   },
   "stemmatching-code": {
     "label": "StemMatching · Code",
@@ -33,7 +33,7 @@
   },
   "stemmatching-project": {
     "label": "StemMatching · Project page",
-    "target": "stemmatching/"
+    "target": "https://www.adobe.com/"
   },
   "talking-head-project": {
     "label": "Interactive Emotion Modeling for 3D Talking Heads · Project page",
