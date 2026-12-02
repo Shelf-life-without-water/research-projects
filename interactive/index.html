@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ec">
+  <meta name="description" content="An interactive research prototype for exploring how one person's voice and facial cues shape a partner's facial response across conversational turns.">
+  <title>Interactive Emotion Modeling for 3D Talking Heads · Yu Liang</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell">
+    <a class="brand" href="../"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>Yu Liang <span class="brand-slash">/</span> Research</a>
+    <nav aria-label="Project navigation">
+      <a href="#viewer">Prototype</a><a href="#research">Research</a><a class="code-link" href="../cv-links/talking-head-code/">Code <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="paper-title">
+      <div class="paper-status"><i aria-hidden="true"></i>Manuscript in progress</div>
+      <div class="hero-grid">
+        <h1 id="paper-title">Interactive Emotion Modeling<br><em>for 3D Talking Heads</em></h1>
+        <p class="lead">How does a listener’s expression respond to a partner, and what happens to it when the listener begins to speak?</p>
+      </div>
+      <p class="byline"><strong>Yu Liang</strong><span class="byline-sep" aria-hidden="true">/</span>With Prof. Shrikanth Narayanan <span class="affiliation">(USC)</span></p>
+    </section>
+    <section id="viewer" class="workspace shell" aria-labelledby="viewer-title">
+      <div class="viewer">
+        <div class="stage">
+          <div class="stage-head"><h2 id="viewer-title"><span class="scan-icon" aria-hidden="true"></span>Dialogue preview</h2><span class="tag">Concept demo</span></div>
+          <canvas id="portraits" role="img" aria-label="Two procedural 3D portraits facing one another. The partner gives a cue and the responder changes expression."></canvas>
+          <noscript><img class="poster" src="cover.webp" alt="Two wireframe portraits facing each other. Enable JavaScript to use the dialogue controls."></noscript>
+          <div class="transfer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cast" aria-hidden="true">
+            <div class="person"><span class="cast-dot"></span>Partner</div>
+            <div class="person responder"><span class="cast-dot"></span>Responder <span id="person-role">Listening</span></div>
+          </div>
+        </div>
+        <div class="sequencer">
+          <div class="transport">
+            <button type="button" id="play" class="play"><span id="play-icon" class="play-icon" aria-hidden="true"></span><span id="play-label">Play</span></button>
+            <span class="timer"><span id="elapsed">3.25</span><span class="timer-divider"> / </span>8.00 s</span>
+            <button type="button" id="audio" class="audio" aria-pressed="false"><span class="sound-icon" aria-hidden="true">▮▮▮</span> Cue audio <span class="audio-state">off</span></button>
+          </div>
+          <div class="timeline">
+            <div class="track-names" aria-hidden="true"><span>Partner cue</span><span>Response</span></div>
+            <div class="plot">
+              <canvas id="traces" role="img" aria-label="Timed traces of the partner cue and the responder's expression. A vertical marker indicates the turn change."></canvas>
+              <input aria-label="Seek dialogue" aria-describedby="timeline-note" id="seek" type="range" min="0" max="8" step=".01" value="3.25">
+            </div>
+          </div>
+          <div id="timeline-note" class="turn-note"><span>0 s</span><span>Turn change at 4.8 s</span><span>8 s</span></div>
+        </div>
+      </div>
+      <aside class="controls" aria-labelledby="controls-title">
+        <div class="controls-top"><h2 id="controls-title">Response controls</h2><button type="button" class="reset" id="reset">Reset <span aria-hidden="true">↺</span></button></div>
+        <fieldset class="expressions"><legend>Expression</legend><div class="choices">
+          <input id="smile" name="expression" type="radio" value="smile" checked><label for="smile">Smile</label>
+          <input id="concern" name="expression" type="radio" value="concern"><label for="concern">Concern</label>
+          <input id="surprise" name="expression" type="radio" value="surprise"><label for="surprise">Surprise</label>
+        </div></fieldset>
+        <div class="parameter"><label for="delay">Response delay</label><output for="delay" id="delay-value">0.45 s</output><input id="delay" class="slider" type="range" min="0" max="1.5" step=".05" value=".45"></div>
+        <div class="parameter"><label for="strength">Expression strength</label><output for="strength" id="strength-value">75%</output><input id="strength" class="slider" type="range" min="0" max="1" step=".01" value=".75"></div>
+        <div class="parameter"><label for="carry">Carry into next turn</label><output for="carry" id="carry-value">60%</output><input id="carry" class="slider" type="range" min="0" max="1" step=".01" value=".60"></div>
+        <p class="controls-note">Play or scrub the exchange. Adjust how quickly the responder reacts and how much expression carries into speech.</p>
+      </aside>
+    </section>
+    <section id="research" class="research shell" aria-label="Research in progress">
+      <article><span class="section-label">Research question</span><h2>From listening to speaking</h2><p>We are studying how a partner’s voice and face influence the timing, strength and duration of a facial response. A change of speaker is particularly revealing: an expression can carry into a reply even as the mouth starts forming words.</p></article>
+      <article><span class="section-label">Dataset in progress</span><h2>Two sides of a conversation</h2><p>We are developing a large dataset of two-person conversations that links partner cues to the onset of facial responses and follows those responses across turns. The preview uses synthetic cues and procedural facial motion to illustrate the idea.</p></article>
+    </section>
+  </main>
+  <footer class="shell"><a href="../">Yu Liang · Research</a><div><a href="face-geometry-license.txt">Mesh credits</a><a href="../cv-links/talking-head-code/">View code <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Research project pages
 
-The three standalone English project sites are in `samp/`, `stemmatching/`, and `motionx/`. Publish this directory at the root of a static website or anywhere beneath it. Each project keeps its own paper at `paper.pdf`. The latest-CV entrance is reserved until its owner publishes a file or assigns a URL.
+The paper sites are in `samp/`, `stemmatching/`, and `motionx/`, each with a `paper.pdf`. The interactive 3D talking-head prototype is in `interactive/`. Training and baseline code is in `code/`. The current CV is served at `files/Yu_Liang_CV.pdf` through the stable `cv-links/latest-cv/` link.
 
 The CV uses permanent paths of the form `cv-links/<name>/`. Each path serves a static redirect and a normal clickable fallback link; unassigned resources show a pending page. The target comes from the checked-in configuration. Query parameters supplied by visitors cannot change it.
 

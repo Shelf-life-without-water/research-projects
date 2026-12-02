@@ -1,7 +1,7 @@
 {
   "latest-cv": {
     "label": "Yu Liang · Latest CV",
-    "target": null
+    "target": "files/Yu_Liang_CV.pdf"
   },
   "audio-encoder-pdf": {
     "label": "Audio encoder · Paper",
@@ -29,15 +29,19 @@
   },
   "stemmatching-code": {
     "label": "StemMatching · Code",
-    "target": null
+    "target": "https://github.com/Shelf-life-without-water/research-projects/tree/main/code/StemMatching"
   },
   "stemmatching-project": {
     "label": "StemMatching · Project page",
     "target": "stemmatching/"
   },
+  "talking-head-code": {
+    "label": "Interactive Emotion Modeling for 3D Talking Heads · Code",
+    "target": "https://github.com/Shelf-life-without-water/research-projects/tree/main/code/interactive-emotion"
+  },
   "talking-head-project": {
     "label": "Interactive Emotion Modeling for 3D Talking Heads · Project page",
-    "target": null
+    "target": "interactive/"
   },
   "motionx-dataset": {
     "label": "MotionX · Dataset",
