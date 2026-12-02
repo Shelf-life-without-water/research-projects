@@ -128,6 +128,21 @@ class StemMatching(nn.Module):
         output = output + dit.postprocess_conv(output)
         return torch.where(selected[..., None, None], output.reshape_as(x), 0.0)
 
+    def restore_buffers(self, snapshot):
+        if snapshot is None:
+            return
+        buffers = dict(self.named_buffers())
+        if set(snapshot) != set(buffers):
+            raise ValueError("Checkpoint buffer names differ from the model")
+        persistent = set(self.state_dict())
+        with torch.no_grad():
+            for name, target in buffers.items():
+                saved = snapshot[name]
+                if saved.shape != target.shape or saved.dtype != target.dtype:
+                    raise ValueError(f"Incompatible buffer: {name}")
+                if name not in persistent:
+                    target.copy_(saved)
+
     def load_acoustic(self, state):
         for key in ("model", "model_state"):
             if key in state:

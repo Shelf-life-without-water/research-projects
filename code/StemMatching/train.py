@@ -89,6 +89,7 @@ def train(args):
         if saved["config"] != run:
             raise ValueError("Resume configuration differs from the saved run")
         model.load_state_dict(saved["model"], strict=True)
+        model.restore_buffers(saved.get("buffers"))
         optimizer.load_state_dict(saved["optimizer"])
         ema = {k: v.to(parameters[k]) for k, v in saved["ema"].items()}
         start = saved["step"]
@@ -123,7 +124,8 @@ def train(args):
         print(f"step={step+1} loss={loss_sum:.6f}", flush=True)
         if (step + 1) % args.save_every == 0 or step + 1 == args.steps:
             save_checkpoint(args.output, {"step": step + 1, "model": model.state_dict(),
-                                          "optimizer": optimizer.state_dict(), "ema": ema, "config": run})
+                                          "optimizer": optimizer.state_dict(), "ema": ema, "config": run,
+                                          "buffers": dict(model.named_buffers())})
 
 
 if __name__ == "__main__":
