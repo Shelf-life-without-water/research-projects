@@ -1,0 +1,70 @@
+{
+  "latest-cv": {
+    "label": "Yu Liang · Latest CV",
+    "target": null
+  },
+  "audio-encoder-pdf": {
+    "label": "Audio encoder · Paper",
+    "target": "samp/paper.pdf"
+  },
+  "stemmatching-pdf": {
+    "label": "StemMatching · Paper",
+    "target": "stemmatching/paper.pdf"
+  },
+  "motionx-pdf": {
+    "label": "MotionX · Paper",
+    "target": "motionx/paper.pdf"
+  },
+  "basiskv-pdf": {
+    "label": "BasisKV · Paper",
+    "target": "https://arxiv.org/pdf/2611.02583"
+  },
+  "audio-encoder-code": {
+    "label": "Audio encoder · Code",
+    "target": null
+  },
+  "audio-encoder-project": {
+    "label": "Audio encoder · Project page",
+    "target": "samp/"
+  },
+  "stemmatching-code": {
+    "label": "StemMatching · Code",
+    "target": null
+  },
+  "stemmatching-project": {
+    "label": "StemMatching · Project page",
+    "target": "stemmatching/"
+  },
+  "talking-head-project": {
+    "label": "Interactive Emotion Modeling for 3D Talking Heads · Project page",
+    "target": null
+  },
+  "motionx-dataset": {
+    "label": "MotionX · Dataset",
+    "target": "https://blurscope.netlify.app/"
+  },
+  "motionx-code": {
+    "label": "MotionX · Code",
+    "target": null
+  },
+  "motionx-project": {
+    "label": "MotionX · Project page",
+    "target": "motionx/"
+  },
+  "heart-brain-code": {
+    "label": "Heart–Brain Aging · Code",
+    "target": "https://github.com/Shelf-life-without-water/RS2"
+  },
+  "heart-brain-project": {
+    "label": "Heart–Brain Aging · Project page",
+    "target": "https://iid.duke.edu/sites/default/files/HeartBrainImg.pdf"
+  },
+  "basiskv-code": {
+    "label": "BasisKV · Code",
+    "target": "https://github.com/alexz949/BasisKV"
+  },
+  "basiskv-project": {
+    "label": "BasisKV · Project page",
+    "target": "https://alexz949.github.io/BasisKV/"
+  }
+}

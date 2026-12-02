@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161316">
+<title>StemMatching · Hierarchical Flow Matching for Multi-Track Music Generation</title>
+<meta name="description" content="StemMatching learns a shared performance for multitrack music generation. Explore the method, mix four illustrated tracks, and read the paper.">
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="data:,"><meta name="citation_title" content="StemMatching: Hierarchical Flow Matching for Multi-Track Music Generation">
+<meta name="citation_author" content="Yu Liang">
+<meta name="citation_author" content="Tiantian Feng">
+<meta name="citation_author" content="Xuan Shi">
+<meta name="citation_author" content="Yueqian Lin">
+<meta name="citation_author" content="Yiran Chen">
+<meta name="citation_author" content="Shrikanth Narayanan">
+<meta name="citation_pdf_url" content="../cv-links/stemmatching-pdf/">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="outer top" id="top"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>StemMatching</a><nav aria-label="Project navigation"><a href="#listen">Listen</a><a href="#method">Method</a><a href="#results">Results</a><a class="paper-nav" href="../cv-links/stemmatching-pdf/">Paper <small>PDF</small></a></nav></header>
+<main id="main">
+<section class="outer hero" aria-labelledby="title">
+<div class="hero-copy"><div class="meta"><span class="status-dot"></span> Research preprint <span>·</span> 2026</div>
+<h1 id="title">Stem<span>Matching</span></h1>
+<p class="subtitle">Hierarchical Flow Matching for Multi-Track Music Generation</p>
+<p class="intro">One flow model generates a full ensemble, then instrument pairs and individual stems. Each new part can follow the performance already taking shape.</p>
+<p class="authors">Yu Liang<sup>1</sup>, Tiantian Feng<sup>2</sup>, Xuan Shi<sup>2</sup>, Yueqian Lin<sup>1</sup>, Yiran Chen<sup>1</sup>, Shrikanth Narayanan<sup>2</sup></p>
+<p class="affiliation"><sup>1</sup> Duke University <span>·</span> <sup>2</sup> University of Southern California</p>
+<div class="hero-actions"><a class="cta" href="../cv-links/stemmatching-pdf/">Read the paper <small>PDF</small></a><a class="listen-cta" href="#listen"><span class="triangle" aria-hidden="true"></span> Explore the stems</a></div>
+</div>
+<figure class="cover"><img src="./assets/spectrum.webp" width="1000" height="717" alt="Ridged frequency surface of the illustrative ensemble; sustained low notes form tall peaks on the left."><figcaption><span>Ensemble spectrum</span><span>45 Hz – 5.9 kHz</span></figcaption></figure>
+</section>
+<section class="section outer" id="listen" aria-labelledby="mix-heading"><div class="section-title"><div><p class="eyebrow">Listening room</p><h2 id="mix-heading">Inside the <em>mix.</em></h2></div><p>Solo a stem or mute a part to hear how the arrangement fits together. This original synthesized loop illustrates the groupings used in the paper.</p></div>
+<div class="deck">
+<div class="transport"><button type="button" id="play" class="play" aria-label="Play loop"><span class="play-icon" aria-hidden="true"></span><span id="play-text">Play loop</span></button><span class="tempo">96 BPM <span>·</span> 4/4</span><span class="clock" id="clock">00:00 <span>/ 00:10</span></span></div>
+<div class="mixer-head"><span>Tracks</span><div class="ruler" aria-hidden="true"><span>Bar 1</span><span>2</span><span>3</span><span>4</span></div><span>Channel</span></div>
+<div id="tracks"></div>
+<div class="deck-foot"><label for="seek">Position</label><input id="seek" type="range" min="0" max="999" value="0" aria-label="Loop playback position"><button id="reset" type="button">Reset mix</button></div>
+</div><p id="audio-status" role="status"></p></section>
+<section class="section outer" id="method" aria-labelledby="method-heading"><div class="section-title"><div><p class="eyebrow">Method</p><h2 id="method-heading">From ensemble <em>to stem.</em></h2></div><p>Training targets come directly from the session. Aligned waveforms are summed first, then each group is encoded separately.</p></div>
+<div class="method-grid">
+<article><div class="method-glyph ensemble" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Ensemble</h3><p>A coarse latent of the full mix sets a shared reference for the performance.</p><span class="noise">Group noise ρ = 0.75</span></article>
+<article><div class="method-glyph pairs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Instrument pairs</h3><p>Two cleaner submixes are drawn in sequence. The second pair can read the first at the same time position.</p><span class="noise">Group noise ρ = 0.40</span></article>
+<article><div class="method-glyph stems" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Individual stems</h3><p>One clean stem becomes the anchor. The other three are drawn in parallel using that anchor and the group history.</p><span class="noise">Stem noise ρ = 0</span></article>
+</div></section>
+<section class="section outer" id="results" aria-labelledby="results-heading"><div class="section-title"><div><p class="eyebrow">Results</p><h2 id="results-heading">On <em>Slakh.</em></h2></div><p>Evaluated on 3,526 four-stem clips from 141 test songs. The same model weights cover joint generation and all 14 completion tasks.</p></div>
+<div class="results-box"><div class="results-controls" aria-label="Evaluation task"><button type="button" class="selected" aria-pressed="true" id="joint-button">Joint generation</button><button type="button" aria-pressed="false" id="completion-button">Stem completion</button></div>
+<div id="joint"><table><caption>Four-stem joint generation <span>Lower is better</span></caption><thead><tr><th scope="col">Model</th><th scope="col">MixFAD</th><th scope="col">StemFAD</th><th scope="col">IRS</th></tr></thead><tbody><tr class="ours"><th scope="row">StemMatching</th><td>0.91</td><td>1.06</td><td>0.0285</td></tr><tr><th scope="row">SyncTrack</th><td>1.35</td><td>1.06</td><td>0.0196</td></tr><tr><th scope="row">MSG-LD</th><td>1.27</td><td>1.46</td><td>0.0400</td></tr><tr><th scope="row">MSLDM</th><td>3.04</td><td>4.86</td><td>0.0151</td></tr><tr><th scope="row">MSDM</th><td>4.87</td><td>5.75</td><td>0.0338</td></tr></tbody></table></div>
+<div id="completion" hidden><table><caption>Mean sub-FAD by missing stems <span>Lower is better</span></caption><thead><tr><th scope="col">Missing</th><th scope="col">StemMatching</th><th scope="col">SyncTrack</th></tr></thead><tbody><tr><th scope="row">One stem</th><td>0.13</td><td>0.51</td></tr><tr><th scope="row">Two stems</th><td>0.45</td><td>0.82</td></tr><tr><th scope="row">Three stems</th><td>0.85</td><td>1.11</td></tr><tr class="ours"><th scope="row">14-task mean</th><td>0.47</td><td>0.81</td></tr></tbody></table></div>
+</div></section>
+</main><footer class="outer"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>StemMatching</a><a href="../cv-links/stemmatching-pdf/">Full paper <small>PDF</small></a></footer>
+<script src="./assets/waves.js"></script><script src="./studio.js"></script></body></html>

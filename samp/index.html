@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070e19">
+<meta name="description" content="SAMP learns audio representations by aligning shared spectrogram patches and predicting patches visible in just one view. Explore its masks and transfer results.">
+<title>SAMP — Shared Alignment and Masked Prediction</title>
+<link rel="stylesheet" href="./style.css"><script src="./app.js" defer></script>
+<meta name="citation_title" content="Learning Audio Representations through Shared Alignment and Masked Prediction">
+<meta name="citation_author" content="Yu Liang">
+<meta name="citation_author" content="Tiantian Feng">
+<meta name="citation_author" content="Yueqian Lin">
+<meta name="citation_author" content="Lixun Zhang">
+<meta name="citation_author" content="Lichen Zhu">
+<meta name="citation_author" content="Yiran Chen">
+<meta name="citation_author" content="Shrikanth Narayanan">
+<meta name="citation_pdf_url" content="../cv-links/audio-encoder-pdf/">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap navwrap">
+<a class="wordmark" aria-label="SAMP home" href="#main"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>SAMP</a>
+<nav aria-label="Project navigation"><a href="#explorer">Mask explorer</a><a href="#results">Results</a><a class="navpaper" href="../cv-links/audio-encoder-pdf/">Paper </a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="intro"><p class="eyebrow"><span class="mintline"></span>Self-supervised audio learning</p>
+<h1>SAMP</h1><h2 class="paper-title">Learning Audio Representations through Shared Alignment and Masked Prediction</h2>
+<p class="authors"><span>Yu Liang<sup>1</sup></span>, <span>Tiantian Feng<sup>2</sup></span>, <span>Yueqian Lin<sup>1</sup></span>, <span>Lixun Zhang<sup>1</sup></span>, <span>Lichen Zhu<sup>1</sup></span>, <span>Yiran Chen<sup>1</sup></span>, <span>Shrikanth Narayanan<sup>2</sup></span></p>
+<p class="affiliations"><span><sup>1</sup> Duke University</span><span><sup>2</sup> University of Southern California</span></p>
+<div class="actions"><a class="button paperbutton" href="../cv-links/audio-encoder-pdf/">Read paper </a><a class="button outline" href="#explorer">Explore masks</a></div>
+</div>
+<figure class="signal"><div class="signal-head"><span>Log-mel spectrogram</span><span>16 kHz · mono</span></div>
+<div class="plot"><img src="./spectrum.webp" width="1186" height="520" alt="A log-mel spectrum of a short synthesized sequence, with bright ridges at each note onset."><div class="scan" hidden aria-hidden="true"></div></div>
+<div class="audio-strip"><button id="play" type="button" title="Play the synthesized audio example" aria-label="Play the synthesized audio example"><span class="play-icon" aria-hidden="true"></span></button>
+<label class="sr" for="seek">Audio playback position</label><input id="seek" class="seek" type="range" min="0" max="3.2" step=".01" value="0" aria-valuetext="0.00 seconds"><output id="clock" for="seek">0.00 / 3.20 s</output></div>
+<figcaption>Synthesized audio example. Height shows log-mel energy.</figcaption>
+<audio id="sound" src="./example.wav" preload="none"></audio></figure>
+</div></section>
+<section class="section explorer" id="explorer"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow"><span class="mintline"></span>Training objective</p><h2>Mask explorer</h2></div>
+<p>Two masks select different parts of one recording. SAMP aligns the patches both views share and predicts features at coordinates visible in only one view.</p></div>
+<div class="instrument">
+<div class="settings">
+<div class="setting"><label for="time-count">Time positions retained</label><output id="time-value" for="time-count">25 / 64</output><input id="time-count" type="range" min="1" max="64" value="25"></div>
+<div class="setting"><label for="freq-count">Frequency bands retained</label><output id="freq-value" for="freq-count">4 / 8</output><input id="freq-count" type="range" min="1" max="8" value="4"></div>
+<div class="controls"><button class="resample" id="resample" type="button">Resample masks</button><button class="restore" id="restore" type="button">Paper settings</button></div>
+</div>
+<div class="views"><div class="view-card"><h3>Temporal view</h3><canvas id="temporal" role="img" aria-label="Illustration of time columns visible in the temporal view"></canvas></div><div class="view-card"><h3>Frequency view</h3><canvas id="frequency" role="img" aria-label="Illustration of frequency bands visible in the frequency view"></canvas></div></div>
+<div class="union"><div class="grid-caption"><h3>Supervision map</h3><span>64 time positions × 8 frequency bands</span></div><canvas class="map" id="map" role="img" aria-label="Supervision roles of 512 time–frequency patches"></canvas>
+<div class="legend" aria-live="polite">
+<div><i class="sw shared"></i><span>Align both views</span><strong id="shared">100</strong></div>
+<div><i class="sw predtime"></i><span>Temporal view predicts</span><strong id="predtime">156</strong></div>
+<div><i class="sw predfreq"></i><span>Frequency view predicts</span><strong id="predfreq">100</strong></div>
+<div><i class="sw hidden-swatch"></i><span>Hidden in both</span><strong id="hidden">156</strong></div>
+</div></div></div>
+<div class="explanation"><div><h3>Shared alignment</h3><p>Each view passes through the same encoder. The two recording embeddings pool tokens at matching visible coordinates.</p></div><div><h3>Masked prediction</h3><p>A fixed teacher reads the full spectrogram. At each one-sided patch, the missing view predicts the teacher features averaged across blocks 8, 10, and 12.</p></div></div>
+<p class="source-note">Interactive illustration of the masking rule in Section 3. The paper retains 25 time positions and four frequency bands.</p>
+</div></section>
+<section id="results" class="section results"><div class="wrap"><div class="section-head"><div><p class="eyebrow"><span class="mintline"></span>Evaluation</p><h2>Transfer results</h2></div><div class="switch" aria-label="Evaluation protocol" role="group"><button id="frozen" aria-pressed="true">Frozen encoder</button><button id="tuned" aria-pressed="false">Fine-tuned</button></div></div>
+<p class="protocol" id="protocol" aria-live="polite">A linear classifier reads features from the frozen encoder.</p>
+<table><caption class="sr">SAMP and AudioMosaic downstream transfer results</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Metric</th><th scope="col">AudioMosaic</th><th scope="col">SAMP</th></tr></thead>
+<tbody id="scores"><tr><th scope="row">AudioSet-20K</th><td>mAP</td><td>29.40</td><td>32.21</td></tr><tr><th scope="row">AudioSet-2M</th><td>mAP</td><td>38.33</td><td>39.32</td></tr><tr><th scope="row">ESC-50</th><td>Accuracy</td><td>93.00</td><td>94.85</td></tr></tbody></table><p id="table-note" class="source-note">Scores in percent. Source: Table 2 of the paper.</p></div></section>
+</main><footer><div class="wrap"><span class="wordmark"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>SAMP</span><div><a href="../cv-links/audio-encoder-pdf/">Paper</a></div></div></footer>
+</body></html>
