@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ec">
+  <meta name="description" content="An audiovisual reference gallery for Yu Liang’s ongoing research on facial responses and conversational turn-taking.">
+  <title>Conversation dataset · Yu Liang</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#gallery">Skip to videos</a>
+  <header class="mast wrap">
+    <a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Yu Liang <em>/</em> Research</a>
+    <a class="back" href="../"><span aria-hidden="true">←</span> Project overview</a>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="context">Interactive Emotion Modeling for 3D Talking Heads</p>
+      <div class="intro-grid">
+        <h1>Conversation <em>dataset</em></h1>
+        <p>How does a listener’s expression change as they begin to speak? These public reference clips illustrate the interactions guiding our dataset in development.</p>
+      </div>
+    </section>
+    <section class="gallery" id="gallery" aria-label="Public reference clips">
+      <div class="screen">
+        <video controls playsinline preload="none" id="player" poster="media/seamless-dialogue.webp" aria-labelledby="clip-title" aria-describedby="description">
+          <source src="media/seamless-dialogue.mp4" type="video/mp4">
+          <a href="media/seamless-dialogue.mp4">Open the video</a>
+        </video>
+      </div>
+      <aside class="sources" aria-label="Choose a reference clip">
+        <h2>Reference clips</h2>
+        <a class="choice active" data-id="seamless" href="media/seamless-dialogue.mp4" aria-current="true">
+          <img src="media/seamless-dialogue.webp" alt="" width="120" height="70">
+          <span><strong>An exchange about horseback riding</strong><small>Seamless Interaction</small></span><span class="indicator" aria-hidden="true">▶</span>
+        </a>
+        <a class="choice" data-id="vico" href="https://vico-challenge.github.io/media/examples/cte53x3i02lo.mp4">
+          <img src="media/vico.webp" alt="" width="120" height="70">
+          <span><strong>A listener’s response</strong><small>ViCo</small></span><span class="indicator" aria-hidden="true">▶</span>
+        </a>
+        <a class="choice" data-id="realtalk" href="https://realtalk.cs.columbia.edu/files/dataset.mp4">
+          <img src="media/realtalk.webp" alt="" width="120" height="70">
+          <span><strong>Faces in conversation</strong><small>RealTalk</small></span><span class="indicator" aria-hidden="true">▶</span>
+        </a>
+      </aside>
+      <div class="info" aria-live="polite" aria-atomic="true">
+        <div class="clip-head"><h2 id="clip-title">An exchange about horseback riding</h2><a id="file" href="media/seamless-dialogue.mp4">Open video <span aria-hidden="true">↗</span></a></div>
+        <p id="description">One person talks about wanting to ride a horse. The synchronized views keep both faces visible as the partner begins to reply.</p>
+        <p id="credit" class="credit">Source: Vasu Agrawal et al., <a href="https://github.com/facebookresearch/seamless_interaction">Seamless Interaction</a> (2025). Two cropped, synchronized views (00:01.4–00:11.4), with the original microphones mixed. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Original views: <a href="https://dl.fbaipublicfiles.com/seamless_interaction/naturalistic/dev/video/V01_S0158_I00000127_P1289.mp4">P1289</a> · <a href="https://dl.fbaipublicfiles.com/seamless_interaction/naturalistic/dev/video/V01_S0158_I00000127_P1290.mp4">P1290</a>.</p>
+        <p id="playback-note" hidden>The player could not load this clip. Use the Open video link or visit the source.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Yu Liang · Research</span><a href="../">Interactive Emotion Modeling <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

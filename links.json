@@ -36,8 +36,12 @@
     "target": "stemmatching/"
   },
   "talking-head-code": {
-    "label": "Interactive Emotion Modeling for 3D Talking Heads · Code",
-    "target": "https://github.com/Shelf-life-without-water/research-projects/tree/main/code/interactive-emotion"
+    "label": "Interactive Emotion Modeling for 3D Talking Heads · Dataset",
+    "target": "interactive/dataset/"
+  },
+  "talking-head-dataset": {
+    "label": "Interactive Emotion Modeling for 3D Talking Heads · Dataset",
+    "target": "interactive/dataset/"
   },
   "talking-head-project": {
     "label": "Interactive Emotion Modeling for 3D Talking Heads · Project page",
