@@ -25,7 +25,7 @@
   },
   "audio-encoder-project": {
     "label": "Audio encoder · Project page",
-    "target": "stemmatching/"
+    "target": "samp/"
   },
   "stemmatching-code": {
     "label": "StemMatching · Code",
@@ -33,7 +33,7 @@
   },
   "stemmatching-project": {
     "label": "StemMatching · Project page",
-    "target": "https://www.adobe.com/"
+    "target": "stemmatching/"
   },
   "talking-head-project": {
     "label": "Interactive Emotion Modeling for 3D Talking Heads · Project page",
@@ -45,7 +45,7 @@
   },
   "motionx-code": {
     "label": "MotionX · Code",
-    "target": null
+    "target": "https://github.com/Shelf-life-without-water/MotionX"
   },
   "motionx-project": {
     "label": "MotionX · Project page",
