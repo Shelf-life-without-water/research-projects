@@ -13,7 +13,7 @@
   },
   "motionx-pdf": {
     "label": "MotionX · Paper",
-    "target": "motionx/paper.pdf"
+    "target": "https://arxiv.org/pdf/2612.00266v1"
   },
   "basiskv-pdf": {
     "label": "BasisKV · Paper",
