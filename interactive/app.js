@@ -1,20 +1,22 @@
 import { defaults, duration, partnerCue, responseAt, sampleDialogue, turnChange } from "./dynamics.js";
-import { drawPortraits } from "./portrait.js";
 
 const element = id => document.getElementById(id);
-const portrait = element("portraits");
+const faceStage = element("face-stage");
+const modeRadios = [...document.querySelectorAll('input[name="mode"]')];
+let face = null;
+let mode = "skin";
 const traceCanvas = element("traces");
 const traceContext = traceCanvas.getContext("2d");
 const seek = element("seek");
 const playButton = element("play");
 const audioButton = element("audio");
-const transfer = document.querySelector(".transfer");
-const transferBars = Array.from(transfer.children);
-const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const initialTime = Number(seek.defaultValue);
+const role = element("person-role");
+const elapsed = element("elapsed");
 const settings = { ...defaults };
 const traceResolution = 256;
 const traces = { cue: new Float32Array(traceResolution), response: new Float32Array(traceResolution) };
-let time = Number(seek.value);
+let time = initialTime;
 let playing = false;
 let previousStamp = 0;
 let lastDraw = 0;
@@ -46,10 +48,10 @@ function paintTimeline() {
   ctx.setTransform(dpi, 0, 0, dpi, 0, 0);
   ctx.clearRect(0, 0, width, height);
   const turnX = turnChange / duration * width;
-  ctx.fillStyle = "#d7e4c90c";
+  ctx.fillStyle = "#e5b98212";
   ctx.fillRect(turnX, 0, width - turnX, height);
   ctx.lineWidth = 1;
-  ctx.strokeStyle = "#445443";
+  ctx.strokeStyle = "#385354";
   ctx.beginPath();
   for (let s = 0; s <= duration; s++) {
     const x = Math.round(s / duration * width) + 0.5;
@@ -60,7 +62,7 @@ function paintTimeline() {
   ctx.lineTo(width, height * 0.5);
   ctx.stroke();
   const bandHeight = height / 2;
-  for (const [index, name, color] of [[0, "cue", "#dacead"], [1, "response", "#acf2b2"]]) {
+  for (const [index, name, color] of [[0, "cue", "#8ed5c9"], [1, "response", "#eebf82"]]) {
     const baseline = bandHeight * (index + 1) - 3;
     ctx.beginPath();
     ctx.moveTo(0, baseline);
@@ -79,7 +81,7 @@ function paintTimeline() {
   ctx.setLineDash([2, 2]);
   ctx.moveTo(turnX, 0);
   ctx.lineTo(turnX, height);
-  ctx.strokeStyle = "#a2ae9b";
+  ctx.strokeStyle = "#d2e0de";
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.setLineDash([]);
@@ -121,21 +123,20 @@ function updateAudio({ cue = 0, speech = 0 } = {}) {
 
 function render() {
   const sample = sampleDialogue(time, settings);
-  drawPortraits(portrait, { ...sample, reducedMotion: motionPreference.matches });
-  const sound = time < turnChange ? sample.cue : sample.speech;
-  transfer.classList.toggle("reply", time >= turnChange);
-  transferBars.forEach((bar, index) => {
-    const wave = Math.sin(time * 12 + index * 0.91);
-    const envelope = Math.sin((index + 1) * Math.PI / (transferBars.length + 1));
-    bar.style.transform = "scaleY(" + (0.08 + Math.abs(wave) * envelope * sound * 0.9) + ")";
+  face?.set({
+    mode,
+    expression: settings.expression,
+    strength: sample.response,
+    speech: sample.speech,
+    phase: time / duration
   });
   paintTimeline();
   updateAudio(sample);
   const label = time < turnChange ? "Listening" : "Speaking";
   seek.value = String(time);
   seek.setAttribute("aria-valuetext", time.toFixed(2) + " seconds, responder " + label.toLowerCase());
-  element("elapsed").textContent = time.toFixed(2);
-  element("person-role").textContent = label;
+  elapsed.textContent = time.toFixed(2);
+  if (role.textContent !== label) role.textContent = label;
 }
 
 function synchronizePlayButton() {
@@ -201,12 +202,24 @@ audioButton.addEventListener("click", async () => {
   }
 });
 
-seek.addEventListener("input", () => {
+function seekTo(seconds) {
   stop();
-  time = Number(seek.value);
+  time = Math.max(0, Math.min(duration, seconds));
   synchronizePlayButton();
   render();
-});
+}
+
+seek.addEventListener("input", () => seekTo(Number(seek.value)));
+for (const button of document.querySelectorAll("[data-jump]")) {
+  button.addEventListener("click", () => seekTo(Number(button.dataset.jump)));
+}
+
+for (const radio of modeRadios) {
+  radio.addEventListener("change", () => {
+    mode = radio.value;
+    render();
+  });
+}
 
 for (const id of ["delay", "strength", "carry"]) {
   element(id).addEventListener("input", event => {
@@ -227,7 +240,10 @@ for (const radio of document.querySelectorAll("input[name=expression]")) {
 
 element("reset").addEventListener("click", () => {
   stop();
-  time = 3.25;
+  time = initialTime;
+  mode = "skin";
+  for (const radio of modeRadios) radio.checked = radio.value === mode;
+  face?.resetView();
   Object.assign(settings, defaults);
   audioEnabled = false;
   audioButton.setAttribute("aria-pressed", "false");
@@ -242,5 +258,29 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) stop(
 syncParameters();
 synchronizePlayButton();
 calculateTraces();
-new ResizeObserver(render).observe(document.querySelector(".workspace"));
+new ResizeObserver(paintTimeline).observe(traceCanvas);
 render();
+
+async function initializeFace() {
+  let ready = false;
+  try {
+    const { mountFace } = await import("./face-assets/viewer.js");
+    face = mountFace(faceStage);
+    render();
+    ready = await face.ready;
+    faceStage.classList.toggle("scan-ready", Boolean(ready));
+  } catch (error) {
+    console.warn("The interactive 3D scan could not load.", error);
+  }
+  if (!ready) {
+    face = null;
+    for (const radio of modeRadios) radio.disabled = true;
+    const note = document.createElement("p");
+    note.className = "face-fallback-note";
+    note.textContent = "Static scan preview. The interactive 3D view is unavailable in this browser.";
+    note.setAttribute("role", "status");
+    faceStage.after(note);
+  }
+}
+
+initializeFace();
