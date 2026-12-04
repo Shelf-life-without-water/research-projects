@@ -63,7 +63,7 @@ thumb.addEventListener('load',()=> {
   const rgba=ctx.getImageData(0,0,T,F).data;
   spectrum=Array.from({length:T*F},(_,i)=>rgba[i*4]);
   draw();
-});thumb.src='./example-spectrum.png';
+});thumb.src='./speech-mask.png';
 timeInput.addEventListener('input',draw);freqInput.addEventListener('input',draw);
 byId('resample').addEventListener('click',()=>{seed+=317;draw();});
 byId('restore').addEventListener('click',()=>{seed=2026;timeInput.value=25;freqInput.value=4;draw();});
@@ -97,7 +97,8 @@ const audio=byId('sound'),play=byId('play'),seek=byId('seek'),scan=document.quer
 let frame=0;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reflect() {
-  const current=audio.currentTime||0,duration=Number.isFinite(audio.duration)?audio.duration:3.2;
+  const current=audio.currentTime||0,duration=Number.isFinite(audio.duration)?audio.duration:Number(seek.max);
+
   seek.value=current;fillRange(seek);
   seek.setAttribute('aria-valuetext',current.toFixed(2)+' seconds');
   byId('clock').textContent=current.toFixed(2)+' / '+duration.toFixed(2)+' s';
@@ -107,15 +108,16 @@ function reflect() {
 function playing() {
   const on=!audio.paused&&!audio.ended;
   play.classList.toggle('is-playing',on);
-  play.setAttribute('aria-label',on?'Pause the audio example':'Play the synthesized audio example');
+  play.setAttribute('aria-label',on?'Pause the audio example':'Play the speech recording');
   play.title=play.getAttribute('aria-label');
   cancelAnimationFrame(frame);reflect();
 }
 play.addEventListener('click',async()=>{
   if(!audio.paused){audio.pause();return;}
-  if(audio.ended||audio.currentTime>=3.19)audio.currentTime=0;
+  if(audio.ended||audio.currentTime>=Number(seek.max))audio.currentTime=0;
   try {await audio.play();} catch {byId('clock').textContent='Audio unavailable';}
 });
+audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration))seek.max=audio.duration;});
 ['playing','pause','ended','loadedmetadata'].forEach(event=>audio.addEventListener(event,playing));
 audio.addEventListener('timeupdate',()=>{if(reduced||audio.paused)reflect();});
 seek.addEventListener('input',()=>{audio.currentTime=Number(seek.value);cancelAnimationFrame(frame);reflect();});

@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#070e19">
 <meta name="description" content="SAMP learns audio representations by aligning shared spectrogram patches and predicting patches visible in just one view. Explore its masks and transfer results.">
 <title>SAMP — Shared Alignment and Masked Prediction</title>
-<link rel="stylesheet" href="./style.css"><script src="./app.js" defer></script>
+<link rel="stylesheet" href="./style.css"><script src="./app.js?v=speech1" defer></script>
 <meta name="citation_title" content="Learning Audio Representations through Shared Alignment and Masked Prediction">
 <meta name="citation_author" content="Yu Liang">
 <meta name="citation_author" content="Tiantian Feng">
@@ -29,10 +29,10 @@
 <div class="actions"><a class="button paperbutton" href="../cv-links/audio-encoder-pdf/">Read paper </a><a class="button outline" href="../cv-links/audio-encoder-code/">Code</a><a class="button outline" href="#explorer">Explore masks</a></div>
 </div>
 <figure class="signal"><div class="signal-head"><span>Log-mel spectrogram</span><span>16 kHz · mono</span></div>
-<div class="plot"><img src="./log-mel-spectrum.webp" width="1186" height="520" alt="Log-mel spectrogram of the 3.2-second audio example. Horizontal bands show the harmonics of successive notes."><div class="scan" hidden aria-hidden="true"></div></div>
-<div class="audio-strip"><button id="play" type="button" title="Play the synthesized audio example" aria-label="Play the synthesized audio example"><span class="play-icon" aria-hidden="true"></span></button>
-<label class="sr" for="seek">Audio playback position</label><input id="seek" class="seek" type="range" min="0" max="3.2" step=".01" value="0" aria-valuetext="0.00 seconds"><output id="clock" for="seek">0.00 / 3.20 s</output></div>
-<audio id="sound" src="./example.wav" preload="none"></audio></figure>
+<div class="plot"><img src="./speech-log-mel.webp" width="1186" height="520" alt="Log-mel spectrogram of an English narrator reading a sentence, with a brief pause between clauses."><div class="scan" hidden aria-hidden="true"></div></div>
+<div class="audio-strip"><button id="play" type="button" title="Play the speech recording" aria-label="Play the speech recording"><span class="play-icon" aria-hidden="true"></span></button>
+<label class="sr" for="seek">Audio playback position</label><input id="seek" class="seek" type="range" min="0" max="4.755" step=".005" value="0" aria-valuetext="0.00 seconds"><output id="clock" for="seek">0.00 / 4.75 s</output></div>
+<audio id="sound" src="./speech-example.wav" preload="metadata" aria-describedby="audio-transcript"></audio><span id="audio-transcript" class="sr">The little girl had been asleep, but she heard the raps and opened the door.</span></figure>
 </div></section>
 <section class="section explorer" id="explorer"><div class="wrap">
 <div class="section-head"><div><p class="eyebrow"><span class="mintline"></span>Training objective</p><h2>Mask explorer</h2></div>
@@ -58,5 +58,5 @@
 <p class="protocol" id="protocol" aria-live="polite">A linear classifier reads features from the frozen encoder.</p>
 <table><caption class="sr">SAMP and AudioMosaic downstream transfer results</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Metric</th><th scope="col">AudioMosaic</th><th scope="col">SAMP</th></tr></thead>
 <tbody id="scores"><tr><th scope="row">AudioSet-20K</th><td>mAP</td><td>29.40</td><td>32.21</td></tr><tr><th scope="row">AudioSet-2M</th><td>mAP</td><td>38.33</td><td>39.32</td></tr><tr><th scope="row">ESC-50</th><td>Accuracy</td><td>93.00</td><td>94.85</td></tr></tbody></table><p id="table-note" class="source-note">Scores in percent. Source: Table 2 of the paper.</p></div></section>
-</main><footer><div class="wrap"><span class="wordmark"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>SAMP</span><div><a href="../cv-links/audio-encoder-pdf/">Paper</a></div></div></footer>
+</main><footer><div class="wrap"><span class="wordmark"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>SAMP</span><div><a href="./speech-credits.txt">Audio credit</a><a href="../cv-links/audio-encoder-pdf/">Paper</a></div></div></footer>
 </body></html>

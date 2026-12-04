@@ -1,0 +1,15 @@
+SAMP speech example
+
+John Rose reads “King Kaliko,” chapter 19 of Tik-Tok of Oz by L. Frank Baum.
+Original recording for LibriVox. The LibriSpeech ASR corpus identifies John Rose as speaker 1272.
+
+Utterance 1272-135031-0003 from the LibriSpeech dev-clean split.
+“The little girl had been asleep, but she heard the raps and opened the door.”
+
+LibriSpeech by Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur.
+Source: https://www.openslr.org/12/
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The complete 4.755-second utterance was decoded from FLAC to 16-bit PCM WAV.
+The accompanying log-mel spectrogram was calculated from that recording.
