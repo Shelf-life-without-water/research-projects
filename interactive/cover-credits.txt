@@ -1,4 +1,4 @@
-Between Turns — cover image
+Faces in Conversation — cover image
 
 Left: “portrait of model 2.0” by 3130.
 https://sketchfab.com/3d-models/portrait-of-model-20-6832a653f9c647aba01f77b5d774e9ba
@@ -9,4 +9,4 @@ https://sketchfab.com/3d-models/jared-head-scan-3d-08f691ec9d2a43eea699638877df5
 Both source models are licensed under Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
 
-The cover combines still renders of the two scans. They were cropped, color-balanced and composited. The right scan was mirrored. The facial topology on the right was fitted to the rendered scan using MediaPipe Face Landmarker. This is a cover illustration, independent of the project’s model outputs.
+The cover combines still renders of the two scans. They were cropped, color-balanced and composited. The right scan was mirrored. This is a cover illustration, independent of the project’s model outputs.
