@@ -3,10 +3,10 @@ Between Turns — cover image
 Left: “Female head scan” by whynotmeebaby.
 https://sketchfab.com/3d-models/female-head-scan-b157e28076484a3f9f4f41b5e0f70770
 
-Right: “Grandpa - RealityScan” by teddygbg.
-https://sketchfab.com/3d-models/grandpa-realityscan-35316e9640384a5589ab662a4f4998c8
+Right: “Jared Head Scan 3D” by ARmediaLab.
+https://sketchfab.com/3d-models/jared-head-scan-3d-08f691ec9d2a43eea699638877df5674
 
 Both source models are licensed under Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
 
-The cover combines still renders of the two scans. They were cropped, color-balanced and composited. The facial topology on the right was fitted to the rendered scan using MediaPipe Face Landmarker. This is a cover illustration, independent of the project’s model outputs.
+The cover combines still renders of the two scans. They were cropped, color-balanced and composited. The right scan was mirrored. The facial topology on the right was fitted to the rendered scan using MediaPipe Face Landmarker. This is a cover illustration, independent of the project’s model outputs.

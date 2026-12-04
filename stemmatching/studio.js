@@ -18,8 +18,12 @@
     const row = document.createElement('div');
     row.className = 'track';
     row.style.setProperty('--track', colors[i]);
-    row.innerHTML = '<span class="track-name"></span><div class="wave" aria-hidden="true"><canvas></canvas><i class="cursor"></i></div><div class="toggles"><button type="button">Mute</button><button type="button">Solo</button></div>';
+    row.innerHTML = '<span class="track-name"></span><input class="track-seek" type="range" min="0" max="999" value="0"><div class="toggles"><button type="button">Mute</button><button type="button">Solo</button></div>';
     row.querySelector('.track-name').textContent = name;
+    const seek = row.querySelector('.track-seek');
+    seek.setAttribute('aria-label', 'Seek loop from ' + name.toLowerCase() + ' track');
+    seek.setAttribute('aria-valuetext', '0 seconds');
+    seek.addEventListener('input', seekLoop);
     row.querySelectorAll('button').forEach((button, j) => {
       button.setAttribute('aria-label', (j ? 'Solo ' : 'Mute ') + name.toLowerCase());
       button.setAttribute('aria-pressed','false');
@@ -35,32 +39,7 @@
     return row;
   });
 
-  function renderWaves() {
-    rows.forEach((row, i) => {
-      const canvas = row.querySelector('canvas');
-      const {width, height} = canvas.getBoundingClientRect();
-      if (!width || !height) return;
-      const scale = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width*scale);
-      canvas.height = Math.round(height*scale);
-      const brush = canvas.getContext('2d');
-      if (!brush) return;
-      brush.scale(scale, scale);
-      const peak = window.STEM_PEAKS[i];
-      const mid = height/2;
-      brush.fillStyle = colors[i];
-      brush.globalAlpha = .95;
-      brush.fillRect(0, mid-.4, width, .8);
-      const bars = Math.max(8, Math.floor(width/2.2));
-      for (let b = 0; b < bars; b++) {
-        const j = Math.floor(b / bars * peak.length);
-        const k = Math.min(peak.length, Math.max(j+1,Math.floor((b+1) / bars * peak.length)));
-        const amplitude = Math.max(...peak.slice(j,k))/255;
-        const h = Math.max(1, amplitude**.75*(height-3));
-        brush.fillRect(b*width/bars, mid-h/2, Math.max(.8,width/bars*.65),h);
-      }
-    });
-  }
+  const positionInputs = [slider, ...container.querySelectorAll('.track-seek')];
 
   function active(i) { return !mute[i] && (!solo.some(Boolean) || solo[i]); }
   function syncChannelStates() {
@@ -134,9 +113,13 @@
     cancelAnimationFrame(timer);
     const current = position();
     document.getElementById('clock').innerHTML = '00:'+String(Math.floor(current)).padStart(2,'0')+' <span>/ 00:10</span>';
-    slider.value = String(Math.min(999,Math.floor(current/length*1000)));
-    slider.setAttribute('aria-valuetext', (Math.floor(current*10)/10)+' seconds');
-    rows.forEach(row => { row.querySelector('.cursor').style.left = (100*current/length)+'%'; });
+    const value = Math.min(999, Math.round(current / length * 1000));
+    const seconds = (Math.floor(current * 10) / 10) + ' seconds';
+    container.style.setProperty('--elapsed', (100 * current / length) + '%');
+    positionInputs.forEach(input => {
+      input.value = value;
+      input.setAttribute('aria-valuetext', seconds);
+    });
     if (running) timer = requestAnimationFrame(paint);
   }
   playButton.addEventListener('click',async () => {
@@ -155,18 +138,15 @@
       playButton.disabled=false; refreshTransport();
     }
   });
-  slider.addEventListener('input',() => {
-    offset = Number(slider.value)/1000*length;
+  function seekLoop(event) {
+    offset = Number(event.currentTarget.value) / 1000 * length;
     if (running) startAt(offset);
     paint();
-  });
+  }
+  slider.addEventListener('input', seekLoop);
   window.addEventListener('pagehide',() => {
     if (running) {offset=position(); running=false; stopSources(); refreshTransport();}
   });
-  if ('ResizeObserver' in window) new ResizeObserver(renderWaves).observe(container);
-  else window.addEventListener('resize',renderWaves);
-  renderWaves();
-
   const results = ['joint','completion'];
   results.forEach(id => {
     document.getElementById(id+'-button').addEventListener('click', () => {

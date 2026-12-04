@@ -29,10 +29,10 @@
 <div class="actions"><a class="button paperbutton" href="../cv-links/audio-encoder-pdf/">Read paper </a><a class="button outline" href="../cv-links/audio-encoder-code/">Code</a><a class="button outline" href="#explorer">Explore masks</a></div>
 </div>
 <figure class="signal"><div class="signal-head"><span>Log-mel spectrogram</span><span>16 kHz · mono</span></div>
-<div class="plot"><img src="./spectrum.webp" width="1186" height="520" alt="A log-mel spectrum of a short synthesized sequence, with bright ridges at each note onset."><div class="scan" hidden aria-hidden="true"></div></div>
+<div class="plot"><img src="./log-mel-spectrum.webp" width="1186" height="520" alt="Log-mel spectrogram of the 3.2-second audio example. Horizontal bands show the harmonics of successive notes."><div class="scan" hidden aria-hidden="true"></div></div>
 <div class="audio-strip"><button id="play" type="button" title="Play the synthesized audio example" aria-label="Play the synthesized audio example"><span class="play-icon" aria-hidden="true"></span></button>
 <label class="sr" for="seek">Audio playback position</label><input id="seek" class="seek" type="range" min="0" max="3.2" step=".01" value="0" aria-valuetext="0.00 seconds"><output id="clock" for="seek">0.00 / 3.20 s</output></div>
-<figcaption>Synthesized audio example. Height shows log-mel energy.</figcaption>
+<figcaption>Synthesized audio example. Brighter colors indicate higher energy.</figcaption>
 <audio id="sound" src="./example.wav" preload="none"></audio></figure>
 </div></section>
 <section class="section explorer" id="explorer"><div class="wrap">
