@@ -3,35 +3,19 @@ const sources = {
     description: "One person talks about wanting to ride a horse. The synchronized views keep both faces visible as the partner begins to reply."
   },
   vico: {
-    description: "The split-screen interview shows the speaker’s mouth movements alongside a smile forming on the listener’s face.",
-    credit: "",
-    sourceName: "ViCo — Conversational Head Generation Challenge",
-    sourceUrl: "https://vico-challenge.github.io/",
-    detail: " (ACM Multimedia 2022), dataset example cte53x3i02lo."
+    description: "The split-screen interview shows the speaker’s mouth movements alongside a smile forming on the listener’s face."
   },
   realtalk: {
-    description: "This silent montage brings together close-ups from unscripted conversations. The adjacent faces show the range of expressions captured across different exchanges.",
-    credit: "Scott Geng et al., ",
-    sourceName: "RealTalk",
-    sourceUrl: "https://realtalk.cs.columbia.edu/",
-    detail: ", Columbia University. Original footage from The Skin Deep."
+    description: "This silent montage brings together close-ups from unscripted conversations. The adjacent faces show the range of expressions captured across different exchanges."
   }
 };
 const player = document.getElementById("player");
 const title = document.getElementById("clip-title");
 const description = document.getElementById("description");
-const credit = document.getElementById("credit");
-const seamlessCredit = [...credit.childNodes];
+const seamlessDetails = document.getElementById("credit");
 const file = document.getElementById("file");
 const notice = document.getElementById("playback-note");
 const choices = [...document.querySelectorAll(".choice")];
-
-function sourceLink(label, url) {
-  const link = document.createElement("a");
-  link.textContent = label;
-  link.href = url;
-  return link;
-}
 
 function selectClip(id, updateLocation) {
   const choice = choices.find(element => element.dataset.id === id);
@@ -48,11 +32,7 @@ function selectClip(id, updateLocation) {
   notice.hidden = true;
   title.textContent = choice.querySelector("strong").textContent;
   description.textContent = clip.description;
-  if (id === "seamless") {
-    credit.replaceChildren(...seamlessCredit);
-  } else {
-    credit.replaceChildren("Source: ", clip.credit, sourceLink(clip.sourceName, clip.sourceUrl), clip.detail);
-  }
+  seamlessDetails.hidden = id !== "seamless";
   file.href = url;
   for (const item of choices) {
     item.classList.toggle("active", item === choice);
