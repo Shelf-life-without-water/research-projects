@@ -1,11 +1,6 @@
 const sources = {
   seamless: {
-    description: "One person talks about wanting to ride a horse. The synchronized views keep both faces visible as the partner begins to reply.",
-    credit: "Vasu Agrawal et al., ",
-    sourceName: "Seamless Interaction",
-    sourceUrl: "https://github.com/facebookresearch/seamless_interaction",
-    detail: " (2025). Two cropped, synchronized views (00:01.4–00:11.4), with the original microphones mixed. ",
-    license: true
+    description: "One person talks about wanting to ride a horse. The synchronized views keep both faces visible as the partner begins to reply."
   },
   vico: {
     description: "The split-screen interview shows the speaker’s mouth movements alongside a smile forming on the listener’s face.",
@@ -26,6 +21,7 @@ const player = document.getElementById("player");
 const title = document.getElementById("clip-title");
 const description = document.getElementById("description");
 const credit = document.getElementById("credit");
+const seamlessCredit = [...credit.childNodes];
 const file = document.getElementById("file");
 const notice = document.getElementById("playback-note");
 const choices = [...document.querySelectorAll(".choice")];
@@ -52,11 +48,10 @@ function selectClip(id, updateLocation) {
   notice.hidden = true;
   title.textContent = choice.querySelector("strong").textContent;
   description.textContent = clip.description;
-  credit.replaceChildren("Source: ", clip.credit, sourceLink(clip.sourceName, clip.sourceUrl), clip.detail);
-  if (clip.license) {
-    const base = "https://dl.fbaipublicfiles.com/seamless_interaction/naturalistic/dev/video/V01_S0158_I00000127_";
-    credit.append(sourceLink("CC BY-NC 4.0", "https://creativecommons.org/licenses/by-nc/4.0/"), ". Original views: ",
-      sourceLink("P1289", base + "P1289.mp4"), " · ", sourceLink("P1290", base + "P1290.mp4"), ".");
+  if (id === "seamless") {
+    credit.replaceChildren(...seamlessCredit);
+  } else {
+    credit.replaceChildren("Source: ", clip.credit, sourceLink(clip.sourceName, clip.sourceUrl), clip.detail);
   }
   file.href = url;
   for (const item of choices) {
