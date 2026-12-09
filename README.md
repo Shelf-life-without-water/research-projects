@@ -4,6 +4,8 @@ The paper sites are in `samp/`, `stemmatching/`, and `motionx/`, each with a `pa
 
 The CV uses permanent paths of the form `cv-links/<name>/`. Each path serves a static redirect and a normal clickable fallback link; unassigned resources show a pending page. The target comes from the checked-in configuration. Query parameters supplied by visitors cannot change it.
 
+The homepage links to the preprint index at `papers/`. Its titles open `papers/samp.pdf` and `papers/stemmatching.pdf` directly. To replace either manuscript, use `update_links.py set audio-encoder-pdf --file <PDF>` or `update_links.py set stemmatching-pdf --file <PDF>`. The updater keeps the project's original `paper.pdf` in sync. Commit both PDF paths when updating a manuscript.
+
 ## Update a button
 
 Run the following commands from this directory with Python 3.8 or newer:

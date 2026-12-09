@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build permanent, project-relative links for a static GitHub Pages site."""
 import argparse
+import filecmp
 import html
 import json
 import os
@@ -12,6 +13,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / 'links.json'
+PREPRINTS = {'audio-encoder-pdf': 'samp', 'stemmatching-pdf': 'stemmatching'}
 STYLE = """html{color-scheme:light dark}body{max-width:38rem;margin:14vh auto;padding:0 1.5rem;font:1.1rem/1.6 system-ui,sans-serif}h1{font-size:1.7rem;line-height:1.2}a{color:inherit;text-underline-offset:.2em}"""
 
 
@@ -75,22 +77,18 @@ def build(items):
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
             raise ValueError('Invalid resource name: ' + slug)
         pages[slug] = render(item)
+    for name in PREPRINTS.values():
+        paper = ROOT / 'papers' / (name + '.pdf')
+        project_copy = ROOT / name / 'paper.pdf'
+        if not project_copy.exists() or not filecmp.cmp(paper, project_copy, shallow=False):
+            copy_file(paper, project_copy)
     for slug, page in pages.items():
         path = ROOT / 'cv-links' / slug / 'index.html'
         if not path.exists() or path.read_text(encoding='utf-8') != page:
             atomic_write(path, page)
 
 
-def import_file(slug, value):
-    source = Path(value).expanduser().resolve(strict=True)
-    if not source.is_file() or not source.stat().st_size:
-        raise ValueError('Select a nonempty file.')
-    if slug == 'latest-cv' and source.suffix.lower() != '.pdf':
-        raise ValueError('The CV must be a PDF.')
-    name = source.name
-    if name in ('.', '..') or not name or any(ord(ch) < 32 for ch in name) or any(ch in name for ch in '\\%?#'):
-        raise ValueError('Use a plain filename without reserved URL characters.')
-    dest = ROOT / ('files/Yu_Liang_CV.pdf' if slug == 'latest-cv' else f'files/{slug}/{name}')
+def copy_file(source, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if source != dest.resolve():
         with NamedTemporaryFile('wb', dir=dest.parent, delete=False) as out:
@@ -106,6 +104,24 @@ def import_file(slug, value):
             os.replace(tmp, dest)
         finally:
             tmp.unlink(missing_ok=True)
+
+
+def import_file(slug, value):
+    source = Path(value).expanduser().resolve(strict=True)
+    if not source.is_file() or not source.stat().st_size:
+        raise ValueError('Select a nonempty file.')
+    if slug == 'latest-cv' and source.suffix.lower() != '.pdf':
+        raise ValueError('The CV must be a PDF.')
+    name = source.name
+    if name in ('.', '..') or not name or any(ord(ch) < 32 for ch in name) or any(ch in name for ch in '\\%?#'):
+        raise ValueError('Use a plain filename without reserved URL characters.')
+    if slug in PREPRINTS and source.suffix.lower() == '.pdf':
+        dest = ROOT / 'papers' / (PREPRINTS[slug] + '.pdf')
+    elif slug == 'latest-cv':
+        dest = ROOT / 'files' / 'Yu_Liang_CV.pdf'
+    else:
+        dest = ROOT / 'files' / slug / name
+    copy_file(source, dest)
     return dest.relative_to(ROOT).as_posix()
 
 

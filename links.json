@@ -5,11 +5,11 @@
   },
   "audio-encoder-pdf": {
     "label": "Audio encoder · Paper",
-    "target": "samp/paper.pdf"
+    "target": "papers/samp.pdf"
   },
   "stemmatching-pdf": {
     "label": "StemMatching · Paper",
-    "target": "stemmatching/paper.pdf"
+    "target": "papers/stemmatching.pdf"
   },
   "motionx-pdf": {
     "label": "MotionX · Paper",
