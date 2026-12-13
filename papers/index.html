@@ -3,48 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research papers by Yu Liang on audio representation learning and multi-track music generation.">
-  <link rel="canonical" href="https://www.yuliangresearch.com/papers/">
   <title>Papers · Yu Liang</title>
+  <meta name="description" content="Research papers by Yu Liang on audio representation learning, multi-track music generation, motion deblurring and efficient language model inference.">
+  <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/research/mark.svg?v=5303cb7dd4" type="image/svg+xml">
+<link rel="canonical" href="https://www.yuliangresearch.com/papers/">
+<meta property="og:title" content="Papers · Yu Liang">
+<meta property="og:description" content="Research papers by Yu Liang on audio representation learning, multi-track music generation, motion deblurring and efficient language model inference.">
+<meta property="og:url" content="https://www.yuliangresearch.com/papers/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yu Liang Research">
+<link rel="stylesheet" href="/research/type.css?v=b3384af712">
+  <link rel="stylesheet" href="/research/core.css?v=c5e07be1d9">
   <style>
-    :root { color-scheme: dark; background: #111214; color: #f4f2ec; font-family: Arial, Helvetica, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    main { width: min(58rem, 90%); margin: clamp(2.5rem, 8vh, 6rem) auto; }
-    nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-    nav a { color: #d5d3cd; font-size: 1rem; text-underline-offset: .22em; }
-    .name { color: #d5d3cd; font-family: Georgia, serif; }
-    h1 { margin: 2.25rem 0 1.5rem; font: normal clamp(3.75rem, 9vw, 6rem)/1 Georgia, serif; letter-spacing: -.055em; }
-    .year { margin: 0 0 .85rem; color: #c5c2bb; font-size: 1rem; }
-    ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid #56575c; }
-    li { border-bottom: 1px solid #3b3c40; padding: 1.7rem 0; }
-    h2 { margin: 0; font: normal clamp(1.45rem, 3.1vw, 2.1rem)/1.2 Georgia, serif; }
-    h2 a { display: flex; gap: 1.5rem; justify-content: space-between; align-items: baseline; color: inherit; text-decoration: none; }
-    .pdf { flex: none; color: #a4f1d0; font: 1rem Arial, Helvetica, sans-serif; text-decoration: underline; text-underline-offset: .2em; }
-    .authors { max-width: 50rem; margin: .65rem 0 0; color: #c3c3c7; font-size: 1rem; line-height: 1.55; }
-    a:focus-visible { outline: 2px solid #a4f1d0; outline-offset: 4px; }
-    @media (hover: hover) { a:hover { color: #a4f1d0; } }
-    @media (max-width: 35rem) { h2 a { gap: .8rem; } li { padding: 1.3rem 0; } }
+    :root{--key:#225bd9}
+    body{min-height:100svh;display:flex;flex-direction:column}
+    .sitebar nav.site-links{display:flex}
+    main{flex:1;padding:clamp(44px,4.15vw,76px) 0 clamp(54px,5vw,96px)}
+    h1{font:545 clamp(58px,6vw,88px)/1.08 var(--sans);letter-spacing:-.074em;margin:0 0 clamp(26px,2.6vw,43px) -.045em}
+    ol{margin:0;padding:0;list-style:none;border-top:1px solid #cbd2dc}
+    li{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,64px);padding:clamp(21px,1.82vw,30px) 0;border-bottom:1px solid var(--line)}
+    .details{min-width:0}
+    h2{font-size:clamp(21px,1.82vw,26px);line-height:1.25;font-weight:570;letter-spacing:-.041em;text-wrap:pretty}
+    h2 a{color:inherit;text-decoration:none;transition:color .2s}
+    h2 a:hover,h2 a:focus-visible{color:var(--key)}
+    .authors{margin-top:8px;font-size:clamp(15px,1.22vw,17px);letter-spacing:-.014em;line-height:1.5;color:#50596a;text-wrap:pretty}
+    strong{font-weight:660;color:#191d26;white-space:nowrap}
+    .stage{margin-top:6px;font-size:15px;line-height:1.4;font-weight:500;color:var(--key)}
+    .pdf{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:24px;padding:0 16px;height:39px;gap:8px;background:#181b23;color:white;text-decoration:none;font-size:14px;font-weight:540;transition:background .2s}
+    .pdf:hover,.pdf:focus-visible{background:var(--key)}
+    .pdf svg{width:17px;height:17px}
+    .sitefoot{color:#646b79;padding-block:26px}
+    .sitefoot-in a{display:flex;align-items:center;gap:6px;text-decoration:none}
+    @media(max-width:720px){
+      .sitebar nav.site-links{gap:18px}
+      .sitebar nav.site-links a{font-size:14px}
+      main{padding:34px 0 42px}
+      h1{font-size:51px;margin-bottom:21px}
+      li{display:block;position:relative;padding-block:24px}
+      h2{font-size:21px;line-height:1.26}
+      .authors{line-height:1.52}
+      .pdf{position:absolute;right:0;bottom:24px;height:35px;padding:0 13px;font-size:13px;gap:6px}
+      .stage{display:flex;align-items:center;min-height:35px;padding-right:84px;font-size:14px;margin-top:13px}
+    }
+    @media(max-width:370px){.sitebar nav.site-links{gap:12px}.sitebar .id-logo{gap:5px;font-size:16px}.stage{font-size:13px}}
   </style>
 </head>
-<body>
-  <main>
-    <nav aria-label="Site navigation">
-      <span class="name">Yu Liang</span>
-      <a href="../">Research projects</a>
-    </nav>
+<body id="top">
+  <a class="skip-main" href="#papers">Skip to papers</a>
+  <header class="sitebar"><div class="sitebar-in">
+    <a href="/" class="id-logo"><svg viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"  aria-hidden="true"><path d="M13 3C7 2 2 6 2 13s5 12 11 12M21 3c6-1 11 3 11 10s-5 12-11 12" stroke-width="2"/><path d="M9 11v6m4-10v14m4-16v18m4-14v10m4-8v6" stroke-width="2"/></svg>Yu Liang<i></i><span>Research</span></a>
+    <nav class="site-links" aria-label="Site navigation"><a href="/">Overview</a><a href="/papers/" aria-current="page">Papers</a></nav>
+  </div></header>
+  <main class="wrap" id="papers">
     <h1>Papers</h1>
-    <p class="year">Preprints · 2026</p>
-    <ol aria-label="Preprints">
+    <ol aria-label="Research papers">
       <li>
-        <h2><a href="samp.pdf"><span>Learning Audio Representations through Shared Alignment and Masked Prediction</span><span class="pdf">PDF</span></a></h2>
-        <p class="authors">Yu Liang, Tiantian Feng, Yueqian Lin, Lixun Zhang, Lichen Zhu, Yiran Chen, Shrikanth Narayanan</p>
+        <div class="details">
+          <h2 id="audio-encoder"><a href="samp.pdf">Learning Audio Representations through Shared Alignment and Masked Prediction</a></h2>
+          <p class="authors"><strong>Yu Liang</strong>, Tiantian Feng, Yueqian Lin, Lixun Zhang, Lichen Zhu, Yiran Chen, Shrikanth Narayanan</p>
+          <p class="stage">Preprint, 2026</p>
+        </div>
+        <a href="samp.pdf" class="pdf" aria-label="PDF of Learning Audio Representations through Shared Alignment and Masked Prediction"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a>
       </li>
       <li>
-        <h2><a href="stemmatching.pdf"><span>StemMatching: Hierarchical Flow Matching for Multi-Track Music Generation</span><span class="pdf">PDF</span></a></h2>
-        <p class="authors">Yu Liang, Tiantian Feng, Xuan Shi, Yueqian Lin, Yiran Chen, Shrikanth Narayanan</p>
+        <div class="details">
+          <h2 id="stemmatching"><a href="stemmatching.pdf">StemMatching: Hierarchical Flow Matching for Multi-Track Music Generation</a></h2>
+          <p class="authors"><strong>Yu Liang</strong>, Tiantian Feng, Xuan Shi, Yueqian Lin, Yiran Chen, Shrikanth Narayanan</p>
+          <p class="stage">Preprint, 2026</p>
+        </div>
+        <a href="stemmatching.pdf" class="pdf" aria-label="PDF of StemMatching: Hierarchical Flow Matching for Multi-Track Music Generation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a>
+      </li>
+      <li>
+        <div class="details">
+          <h2 id="motionx"><a href="https://arxiv.org/pdf/2612.00266v1">MotionX: Motion Deblurring through Exposure Decomposition</a></h2>
+          <p class="authors"><strong>Yu Liang</strong>, Yueqian Lin, Lixun Zhang, Lichen Zhu, Hai Helen Li, Yiran Chen</p>
+          <p class="stage">Preprint, 2026</p>
+        </div>
+        <a href="https://arxiv.org/pdf/2612.00266v1" class="pdf" aria-label="PDF of MotionX: Motion Deblurring through Exposure Decomposition"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a>
+      </li>
+      <li>
+        <div class="details">
+          <h2 id="basiskv"><a href="https://arxiv.org/pdf/2611.02583">BasisKV: Value Latents for Communication and Key Routing</a></h2>
+          <p class="authors">Lixun Zhang, Zishan Shao, Kangning Cui, <strong>Yu Liang</strong>, Fan Yang, Yiran Chen</p>
+          <p class="stage">Under review at ICLR 2027</p>
+        </div>
+        <a href="https://arxiv.org/pdf/2611.02583" class="pdf" aria-label="PDF of BasisKV: Value Latents for Communication and Key Routing"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a>
       </li>
     </ol>
   </main>
-</body>
-</html>
+  <footer class="sitefoot"><div class="sitefoot-in">
+    <span>© Yu Liang</span><a href="#top">Back to top <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </div></footer>
+</body></html>
