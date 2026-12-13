@@ -12,7 +12,6 @@ const sources = {
 const player = document.getElementById("player");
 const title = document.getElementById("clip-title");
 const description = document.getElementById("description");
-const seamlessDetails = document.getElementById("credit");
 const file = document.getElementById("file");
 const notice = document.getElementById("playback-note");
 const choices = [...document.querySelectorAll(".choice")];
@@ -32,7 +31,6 @@ function selectClip(id, updateLocation) {
   notice.hidden = true;
   title.textContent = choice.querySelector("strong").textContent;
   description.textContent = clip.description;
-  seamlessDetails.hidden = id !== "seamless";
   file.href = url;
   for (const item of choices) {
     item.classList.toggle("active", item === choice);

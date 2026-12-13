@@ -1,9 +1,8 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161316">
-<title>StemMatching · Hierarchical Flow Matching for Multi-Track Music Generation</title>
-<meta name="description" content="StemMatching learns a shared performance for multitrack music generation. Explore the method, mix four illustrated tracks, and read the paper.">
-<link rel="stylesheet" href="./style.css?v=2"><link rel="icon" href="data:,"><meta name="citation_title" content="StemMatching: Hierarchical Flow Matching for Multi-Track Music Generation">
+<!doctype html><html lang="en" data-design="a"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StemMatching · Yu Liang</title>
+<meta name="description" content="Hierarchical Flow Matching for Multi-Track Music Generation">
 <meta name="citation_author" content="Yu Liang">
 <meta name="citation_author" content="Tiantian Feng">
 <meta name="citation_author" content="Xuan Shi">
@@ -11,39 +10,113 @@
 <meta name="citation_author" content="Yiran Chen">
 <meta name="citation_author" content="Shrikanth Narayanan">
 <meta name="citation_publication_date" content="2026">
-<meta name="citation_pdf_url" content="https://www.yuliangresearch.com/stemmatching/paper.pdf">
+<meta name="citation_pdf_url" content="https://www.yuliangresearch.com/papers/stemmatching.pdf">
+<meta name="citation_title" content="StemMatching: Hierarchical Flow Matching for Multi-Track Music Generation">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/research/mark.svg?v=5303cb7dd4" type="image/svg+xml">
+<link rel="canonical" href="https://www.yuliangresearch.com/stemmatching/">
+<meta property="og:title" content="StemMatching · Yu Liang">
+<meta property="og:description" content="Hierarchical Flow Matching for Multi-Track Music Generation">
+<meta property="og:url" content="https://www.yuliangresearch.com/stemmatching/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yu Liang Research">
+<meta property="og:image" content="https://www.yuliangresearch.com/research/covers/stemmatching.webp?v=d900ab0e07">
+<link rel="stylesheet" href="/research/type.css?v=b3384af712">
+<link rel="stylesheet" href="/research/core.css?v=c5e07be1d9">
+<link rel="stylesheet" href="/stemmatching/project.css?v=f2dd749f3d">
+<script src="/stemmatching/project.js?v=d951a775b0" defer></script>
+<script src="/research/navigation.js?v=12de514d55" defer></script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="outer top" id="top"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>StemMatching</a><nav aria-label="Project navigation"><a href="#listen">Listen</a><a href="#method">Method</a><a href="#results">Results</a><a class="paper-nav" href="../cv-links/stemmatching-pdf/">Paper <small>PDF</small></a></nav></header>
-<main id="main">
-<section class="outer hero" aria-labelledby="title">
-<div class="hero-copy"><div class="meta"><span class="status-dot"></span> Research preprint <span>·</span> 2026</div>
-<h1 id="title">Stem<span>Matching</span></h1>
-<p class="subtitle">Hierarchical Flow Matching for Multi-Track Music Generation</p>
-<p class="intro">One flow model generates a full ensemble, then instrument pairs and individual stems. Each new part can follow the performance already taking shape.</p>
-<p class="authors">Yu Liang<sup>1</sup>, Tiantian Feng<sup>2</sup>, Xuan Shi<sup>2</sup>, Yueqian Lin<sup>1</sup>, Yiran Chen<sup>1</sup>, Shrikanth Narayanan<sup>2</sup></p>
-<p class="affiliation"><sup>1</sup> Duke University <span>·</span> <sup>2</sup> University of Southern California</p>
-<div class="hero-actions"><a class="cta" href="../cv-links/stemmatching-pdf/">Read the paper <small>PDF</small></a><a class="listen-cta" href="../cv-links/stemmatching-code/">Code</a><a class="listen-cta" href="#listen"><span class="triangle" aria-hidden="true"></span> Explore the stems</a></div>
+<body id="top" class="stems"><a href="#main" class="skip-main">Skip to content</a>
+<header class="sitebar"><div class="sitebar-in"><a href="/" class="id-logo"><svg viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"  aria-hidden="true"><path d="M13 3C7 2 2 6 2 13s5 12 11 12M21 3c6-1 11 3 11 10s-5 12-11 12" stroke-width="2"/><path d="M9 11v6m4-10v14m4-16v18m4-14v10m4-8v6" stroke-width="2"/></svg>Yu Liang<i></i><span>Research</span></a>
+ <nav class="site-links" aria-label="On this page"><a href="#method">Method</a><a href="#mix">Listening room</a><a href="#results">Results</a><a href="#analysis">Analysis</a></nav>
+ <div class="pick-holder"><button type="button" class="pick" aria-expanded="false" aria-controls="projects"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> All projects</button>
+ <div class="choice" id="projects" hidden><div class="subnav"><a href="#method">Method</a><a href="#mix">Listening room</a><a href="#results">Results</a><a href="#analysis">Analysis</a></div><a href="/samp/"><span class="proj-symbol" style="--s:#eef4ff;--a:#2456dc"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg></span><span><b>SAMP</b><small>Audio representation learning</small></span></a><a href="/stemmatching/" aria-current="page"><span class="proj-symbol" style="--s:#f5f0ff;--a:#6938c8"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 18V5l12-2v13M9 18a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0M21 16a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0"/></svg></span><span><b>StemMatching</b><small>Multi-track music generation</small></span><span class="check"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12l5 5L20 6"/></svg></span></a><a href="/motionx/"><span class="proj-symbol" style="--s:#fff3eb;--a:#c44920"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M1 8h5m-3 4h3m-5 4h5M9 3h13v18H9zM9 17l5-5 3 3 2-2 3 3"/></svg></span><span><b>MotionX</b><small>Motion deblurring</small></span></a><a href="/interactive/"><span class="proj-symbol" style="--s:#edf4ff;--a:#2259ce"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 4h18v13H9l-6 4zM7 10v2m3-4v6m4-6v6m3-4v2"/></svg></span><span><b>My Face Speaks First.</b><small>Interactive facial responses</small></span></a></div></div></div></header><main id="main" class="sheet"><div class="hero wrap"><div class="hero-text">
+ <div class="kicker">Music generation<span></span>Preprint 2026</div>
+ <h1 aria-label="StemMatching">Stem<em>Matching</em></h1><h2>Hierarchical Flow Matching for Multi-Track Music Generation</h2>
+ <div class="authors"><span><b>Yu Liang</b><sup>1</sup>,</span> <span>Tiantian Feng<sup>2</sup>,</span> <span>Xuan Shi<sup>2</sup>,</span> <span>Yueqian Lin<sup>1</sup>,</span> <span>Yiran Chen<sup>1</sup>,</span> <span>Shrikanth Narayanan<sup>2</sup></span></div><div class="aff"><span><sup>1</sup>Duke University</span><span><sup>2</sup>University of Southern California</span></div>
+ <div class="actions"><a class="pill main" href="https://www.yuliangresearch.com/papers/stemmatching.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a><a class="pill" href="https://github.com/Shelf-life-without-water/research-projects/tree/main/code/StemMatching" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code</a><a class="text-btn" href="#mix">Listening room<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div></div>
+ <div class="hero-art"><div class="kinetic"><canvas id="art" width="1320" height="850" role="img" aria-label="Four illustrated vinyl records represent the four instruments. Muting a channel below dims its record."></canvas></div><div class="h-play"><button class="play" aria-label="Play example loop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6.8 4.1 20 12 6.8 19.9z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><span class="sample">Illustrative mix</span><input class="rail progress" type="range" min="0" max="10" value="0" step=".005" aria-label="Playback position"><output class="timeclock m-clock"></output></div><p id="soundStatus" class="status" role="status"></p></div></div>
+ <div class="factbar"><div class="wrap facts"><div class="fact"><strong>0.91</strong><p>MixFAD ↓<span>Joint generation</span></p></div><div class="fact"><strong>0.47</strong><p>Mean sub-FAD ↓<span>14 completion tasks</span></p></div><div class="fact"><strong>12<small> / 14</small></strong><p>Lowest sub-FAD<span>Completion tasks</span></p></div></div></div><section class="wrap section" id="method"><div class="toprow"><div><div class="over">01 &nbsp; / &nbsp; Method</div><h2 class="s-title">From ensemble<br>to <em>individual stems.</em></h2></div><p class="lead">A bass line and a drum part can each sound convincing on their own and drift apart in the mix. StemMatching gives every instrument a shared reference by generating a full ensemble and two submixes before it renders the stems.</p></div><div class="plate"><figure><button class="figure-open" data-title="Figure 1 · One draw from StemMatching" aria-label="Enlarge Figure 1 · One draw from StemMatching"><img loading="lazy" decoding="async" alt="A guitar and piano pair reads the ensemble and bass and drums at the same frame. The bass anchor guides the remaining instruments." src="/stemmatching/figures/fig1.png?v=ee093e1474"><span class="expand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 3H3v6m12 12h6v-6M3 3l6 6m6 6 6 6M15 3h6v6M9 21H3v-6"/></svg></span></button>
+ <figcaption><b>Figure 1</b> One draw from StemMatching <a href="https://www.yuliangresearch.com/papers/stemmatching.pdf#page=3" rel="noopener" target="_blank">p. 3 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure></div><div class="process"><div class="unit"><b>01</b><h3>Sample the ensemble</h3><p>We add the aligned waveforms before encoding each group separately. The model first samples a noisy latent of the full mix at noise level ρ = 0.75.</p></div><div class="unit"><b>02</b><h3>Condition the pairs</h3><p>The same flow model samples two cleaner pair latents in sequence at ρ = 0.40. At each step the second pair reads the ensemble and the first pair at the same time position.</p></div><div class="unit"><b>03</b><h3>Generate the instruments</h3><p>The model generates one clean anchor stem at ρ = 0. The other three are sampled in parallel, conditioned on that anchor and the group history.</p></div></div></section><section id="mix" class="section shaded"><div class="wrap"><div class="toprow"><div><div class="over">02 &nbsp; / &nbsp; Listening room</div><h2 class="s-title">Hear the parts<br><em>in context.</em></h2></div><p class="lead">Solo the drums and bass to hear the rhythm section. Bring back the guitar and piano one at a time to hear how their accents line up across four bars.</p></div><div class="workbench"><div class="mix-top"><div class="transport"><button class="play" aria-label="Play example loop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6.8 4.1 20 12 6.8 19.9z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><input class="rail progress" type="range" min="0" max="10" value="0" step=".005" aria-label="Playback position"><output class="timeclock m-clock"></output></div><span class="hint">96 BPM &nbsp; / &nbsp; 4/4</span><button class="softbtn" id="resetMix"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 5v6h6M3.5 10.5a8.7 8.7 0 1 1 1.2 6"/></svg>Reset mix</button></div><div class="tr-row" style="--trackc:#6045df"><span class="mixer-name">Drums</span><input class="rail progress" type="range" min="0" max="10" value="0" step=".01" aria-label="Seek from Drums track"><div class="row-btns"><button class="mute" aria-label="Mute Drums">Mute</button><button class="solo" aria-label="Solo Drums">Solo</button></div></div><div class="tr-row" style="--trackc:#d63c89"><span class="mixer-name">Bass</span><input class="rail progress" type="range" min="0" max="10" value="0" step=".01" aria-label="Seek from Bass track"><div class="row-btns"><button class="mute" aria-label="Mute Bass">Mute</button><button class="solo" aria-label="Solo Bass">Solo</button></div></div><div class="tr-row" style="--trackc:#e4771e"><span class="mixer-name">Guitar</span><input class="rail progress" type="range" min="0" max="10" value="0" step=".01" aria-label="Seek from Guitar track"><div class="row-btns"><button class="mute" aria-label="Mute Guitar">Mute</button><button class="solo" aria-label="Solo Guitar">Solo</button></div></div><div class="tr-row" style="--trackc:#0089a0"><span class="mixer-name">Piano</span><input class="rail progress" type="range" min="0" max="10" value="0" step=".01" aria-label="Seek from Piano track"><div class="row-btns"><button class="mute" aria-label="Mute Piano">Mute</button><button class="solo" aria-label="Solo Piano">Solo</button></div></div>
+  <div class="mix-foot fine">This 10-second synthesized loop illustrates the instrument groups. The evaluation below uses separate model outputs on Slakh.</div></div></div></section><section class="wrap section" id="results">
+  <div class="over">03 &nbsp; / &nbsp; Evaluation</div>
+  <h2 class="s-title">Results on <em>Slakh.</em></h2>
+  <div class="tabset" role="group" aria-label="Evaluation task">
+    <button type="button" aria-pressed="true">Joint generation</button>
+    <button type="button" aria-pressed="false">Stem completion</button>
+    <button type="button" aria-pressed="false">Pair order</button>
+  </div>
+  <div class="tab-panel">
+    <div class="table-top"><h3>Four stems generated from noise</h3><button type="button" class="source" data-table="1">Table 1 ↗</button></div>
+    <div class="table-scroll" role="region" aria-label="Joint generation scores" tabindex="0">
+      <table aria-label="Four-stem generation on Slakh, lower is better for all metrics">
+        <thead><tr><th scope="col">Model</th><th scope="col">MixFAD ↓<small>Full mix</small></th><th scope="col">StemFAD ↓<small>Instrument mean</small></th><th scope="col">IRS ↓<small>Beat interval SD (s)</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">StemGen</th><td>4.30†</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">MSDM</th><td>4.87</td><td>5.75</td><td>0.0338</td></tr>
+          <tr><th scope="row">MSLDM</th><td>3.04</td><td>4.86</td><td>0.0151</td></tr>
+          <tr><th scope="row">JEN-1 Composer</th><td>4.04†</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">MSG-LD</th><td>1.27</td><td>1.46</td><td>0.0400</td></tr>
+          <tr><th scope="row">SyncTrack</th><td>1.35</td><td>1.06</td><td>0.0196</td></tr>
+          <tr class="hot"><th scope="row">StemMatching</th><td>0.91</td><td>1.06</td><td>0.0285</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">StemMatching scored 0.91 on the mix of four decoded stems, compared with 1.35 for SyncTrack. Both scored 1.06 on StemFAD when truncated to two decimals. IRS measures beat regularity within each stem.</p>
+    <p class="fine">† Wang et al. (2026) report these two values. StemGen’s 4.30 measures isolated stems. We evaluated the other five models on the same 3,526 clips from 141 test songs.</p>
+  </div>
+  <div class="tab-panel" hidden>
+    <div class="table-top"><h3>Sub-FAD across 14 completion tasks ↓</h3><button type="button" class="source" data-table="2">Table 2 ↗</button></div>
+<div class="task-lookup">
+ <div class="task-select">
+  <h4>Which instruments are already recorded?</h4>
+  <div class="available" role="group" aria-label="Recorded instruments">
+   <button aria-pressed="false" data-inst="B">Bass</button><button aria-pressed="false" data-inst="D">Drums</button><button aria-pressed="true" data-inst="G">Guitar</button><button aria-pressed="true" data-inst="P">Piano</button>
+  </div>
+  <p class="fine">Choose one to three parts. The model encodes their submix once and keeps it fixed while generating the missing stems.</p>
+ </div>
+ <div aria-live="polite" class="prediction"><h4 id="taskTarget"></h4><div class="task-numbers"></div></div>
 </div>
-<figure class="cover"><img src="./assets/studio-console.webp" width="1280" height="853" alt="A row of channel faders on a studio mixing console."></figure>
+    <div class="table-scroll" role="region" aria-label="Completion scores by instrument" tabindex="0">
+      <table aria-label="Sub-FAD for each completed mix, lower is better" aria-describedby="stem-key">
+        <thead><tr><th scope="col">Given</th><th scope="col">Generate</th><th scope="col">MSDM</th><th scope="col">MSLDM</th><th scope="col">SyncTrack</th><th scope="col" class="hotc">StemMatching</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">DGP</th><td>B</td><td>0.49</td><td>0.51</td><td>0.30</td><td class="hotc">0.04</td></tr>
+          <tr><th scope="row">BGP</th><td>D</td><td>1.29</td><td>1.88</td><td>0.82</td><td class="hotc">0.10</td></tr>
+          <tr><th scope="row">BDP</th><td>G</td><td>0.12</td><td>0.58</td><td>0.40</td><td class="hotc">0.24</td></tr>
+          <tr><th scope="row">BDG</th><td>P</td><td>0.69</td><td>0.65</td><td>0.51</td><td class="hotc">0.16</td></tr>
+          <tr><th scope="row">GP</th><td>BD</td><td>1.82</td><td>1.49</td><td>0.81</td><td class="hotc">0.27</td></tr>
+          <tr><th scope="row">DP</th><td>BG</td><td>0.91</td><td>1.24</td><td>0.62</td><td class="hotc">0.30</td></tr>
+          <tr><th scope="row">DG</th><td>BP</td><td>1.66</td><td>1.19</td><td>0.69</td><td class="hotc">0.28</td></tr>
+          <tr><th scope="row">BP</th><td>DG</td><td>1.65</td><td>1.66</td><td>0.99</td><td class="hotc">0.61</td></tr>
+          <tr><th scope="row">BG</th><td>DP</td><td>1.96</td><td>1.74</td><td>0.98</td><td class="hotc">0.59</td></tr>
+          <tr><th scope="row">BD</th><td>GP</td><td>1.43</td><td>1.44</td><td>0.84</td><td class="hotc">0.63</td></tr>
+          <tr><th scope="row">P</th><td>BDG</td><td>2.25</td><td>1.79</td><td>1.13</td><td class="hotc">0.67</td></tr>
+          <tr><th scope="row">G</th><td>BDP</td><td>2.66</td><td>2.41</td><td>1.08</td><td class="hotc">1.49</td></tr>
+          <tr><th scope="row">D</th><td>BGP</td><td>3.12</td><td>1.93</td><td>0.96</td><td class="hotc">0.55</td></tr>
+          <tr><th scope="row">B</th><td>DGP</td><td>3.01</td><td>2.14</td><td>1.27</td><td class="hotc">0.68</td></tr>
+          <tr><th scope="row" colspan="2">14-task mean</th><td>1.65</td><td>1.48</td><td>0.81</td><td class="hotc">0.47</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine" id="stem-key">B = bass · D = drums · G = guitar · P = piano. Sub-FAD compares the completed mixes against the reference mixes on 3,526 test clips. Each task counts equally in the mean.</p>
+    <p class="fine">StemMatching had the lowest sub-FAD on 12 of 14 tasks, including all six missing pairs. MSDM led when only guitar was missing. SyncTrack led when only guitar was given.</p>
+  </div>
+  <div class="tab-panel" hidden>
+    <div class="table-top"><h3>Does the first pair help predict the second?</h3><button type="button" class="source" data-table="3">Table 3 ↗</button></div>
+    <div class="table-scroll" role="region" aria-label="Pair order comparison" tabindex="0">
+      <table aria-label="Pair generation on the development set, lower is better for all metrics">
+        <thead><tr><th scope="col">Pair generation</th><th scope="col">MixFAD ↓</th><th scope="col">StemFAD ↓</th><th scope="col">IRS ↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Together</th><td>1.12</td><td>1.46</td><td>0.0288</td></tr>
+          <tr class="hot"><th scope="row">In sequence</th><td>0.93</td><td>1.16</td><td>0.0275</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Conditioning the second pair on the first lowered StemFAD from 1.46 to 1.16. Both variants used the same instrument pairings. This controlled comparison used 256 development clips from 154 songs.</p>
+  </div>
 </section>
-<section class="section outer" id="listen" aria-labelledby="mix-heading"><div class="section-title"><div><p class="eyebrow">Listening room</p><h2 id="mix-heading">Inside the <em>mix.</em></h2></div><p>Solo a stem or mute a part to hear how the arrangement fits together. This original synthesized loop illustrates the groupings used in the paper.</p></div>
-<div class="deck">
-<div class="transport"><button type="button" id="play" class="play" aria-label="Play loop"><span class="play-icon" aria-hidden="true"></span><span id="play-text">Play loop</span></button><span class="tempo">96 BPM <span>·</span> 4/4</span><span class="clock" id="clock">00:00 <span>/ 00:10</span></span></div>
-<div class="mixer-head"><span>Tracks</span><div class="ruler" aria-hidden="true"><span>Bar 1</span><span>2</span><span>3</span><span>4</span></div><span>Channel</span></div>
-<div id="tracks"></div>
-<div class="deck-foot"><label for="seek">Position</label><input id="seek" type="range" min="0" max="999" value="0" aria-label="Loop playback position"><button id="reset" type="button">Reset mix</button></div>
-</div><p id="audio-status" role="status"></p></section>
-<section class="section outer" id="method" aria-labelledby="method-heading"><div class="section-title"><div><p class="eyebrow">Method</p><h2 id="method-heading">From ensemble <em>to stem.</em></h2></div><p>Training targets come directly from the session. Aligned waveforms are summed first, then each group is encoded separately.</p></div>
-<div class="method-grid">
-<article><div class="method-glyph ensemble" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Ensemble</h3><p>A coarse latent of the full mix sets a shared reference for the performance.</p><span class="noise">Group noise ρ = 0.75</span></article>
-<article><div class="method-glyph pairs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Instrument pairs</h3><p>Two cleaner submixes are drawn in sequence. The second pair can read the first at the same time position.</p><span class="noise">Group noise ρ = 0.40</span></article>
-<article><div class="method-glyph stems" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Individual stems</h3><p>One clean stem becomes the anchor. The other three are drawn in parallel using that anchor and the group history.</p><span class="noise">Stem noise ρ = 0</span></article>
-</div></section>
-<section class="section outer" id="results" aria-labelledby="results-heading"><div class="section-title"><div><p class="eyebrow">Results</p><h2 id="results-heading">On <em>Slakh.</em></h2></div><p>Evaluated on 3,526 four-stem clips from 141 test songs. The same model weights cover joint generation and all 14 completion tasks.</p></div>
-<div class="results-box"><div class="results-controls" aria-label="Evaluation task"><button type="button" class="selected" aria-pressed="true" id="joint-button">Joint generation</button><button type="button" aria-pressed="false" id="completion-button">Stem completion</button></div>
-<div id="joint"><table><caption>Four-stem joint generation <span>Lower is better</span></caption><thead><tr><th scope="col">Model</th><th scope="col">MixFAD</th><th scope="col">StemFAD</th><th scope="col">IRS</th></tr></thead><tbody><tr class="ours"><th scope="row">StemMatching</th><td>0.91</td><td>1.06</td><td>0.0285</td></tr><tr><th scope="row">SyncTrack</th><td>1.35</td><td>1.06</td><td>0.0196</td></tr><tr><th scope="row">MSG-LD</th><td>1.27</td><td>1.46</td><td>0.0400</td></tr><tr><th scope="row">MSLDM</th><td>3.04</td><td>4.86</td><td>0.0151</td></tr><tr><th scope="row">MSDM</th><td>4.87</td><td>5.75</td><td>0.0338</td></tr></tbody></table></div>
-<div id="completion" hidden><table><caption>Mean sub-FAD by missing stems <span>Lower is better</span></caption><thead><tr><th scope="col">Missing</th><th scope="col">StemMatching</th><th scope="col">SyncTrack</th></tr></thead><tbody><tr><th scope="row">One stem</th><td>0.13</td><td>0.51</td></tr><tr><th scope="row">Two stems</th><td>0.45</td><td>0.82</td></tr><tr><th scope="row">Three stems</th><td>0.85</td><td>1.11</td></tr><tr class="ours"><th scope="row">14-task mean</th><td>0.47</td><td>0.81</td></tr></tbody></table></div>
-</div></section>
-</main><footer class="outer"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>StemMatching</a><a href="../cv-links/stemmatching-pdf/">Full paper <small>PDF</small></a></footer>
-<script src="./studio.js?v=2"></script></body></html>
+<section id="analysis" class="section shaded"><div class="wrap"><div class="split-evidence "><div class="plate"><figure><button class="figure-open" data-title="Figure 2 · Completion by group size" aria-label="Enlarge Figure 2 · Completion by group size"><img loading="lazy" decoding="async" alt="Lower mean sub-FAD with StemMatching for each number of missing instruments." src="/stemmatching/figures/fig2.png?v=a3e26755ed"><span class="expand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 3H3v6m12 12h6v-6M3 3l6 6m6 6 6 6M15 3h6v6M9 21H3v-6"/></svg></span></button>
+ <figcaption><b>Figure 2</b> Completion by group size <a href="https://www.yuliangresearch.com/papers/stemmatching.pdf#page=7" rel="noopener" target="_blank">p. 7 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure></div><div class="align-text"><div class="over">Stem completion</div><h3>What if only one part is given?</h3><p>With three instruments missing, mean sub-FAD is 0.85 for StemMatching and 1.11 for SyncTrack. With only one missing instrument, the same scores are 0.13 and 0.51. Each comparison holds the recorded parts fixed.</p></div></div><div class="split-evidence flip"><div class="plate"><figure><button class="figure-open" data-title="Figure 3 · Expert listening scores" aria-label="Enlarge Figure 3 · Expert listening scores"><img loading="lazy" decoding="async" alt="Box plots of expert ratings for joint generation and stem completion." src="/stemmatching/figures/fig3.png?v=33cfce24ef"><span class="expand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 3H3v6m12 12h6v-6M3 3l6 6m6 6 6 6M15 3h6v6M9 21H3v-6"/></svg></span></button>
+ <figcaption><b>Figure 3</b> Expert listening scores <a href="https://www.yuliangresearch.com/papers/stemmatching.pdf#page=8" rel="noopener" target="_blank">p. 8 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure></div><div class="align-text"><div class="over">Listening study</div><h3>What did the listeners hear?</h3><p>Five music experts rated the clips on a 10-point scale. For joint generation, StemMatching scored higher than SyncTrack on sound quality (7.4 vs. 7.1), while SyncTrack led on coherence (7.7 vs. 7.4). In completion, StemMatching led on coherence (7.5 vs. 7.1).</p></div></div></div></section></main><dialog id="viewerDialog" aria-labelledby="diagramTitle"><div class="dheader"><h2 id="diagramTitle"></h2><div class="controlset"><button id="zoomToggle" class="ic" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 12h14M12 5v14"/></svg></button><a id="originalLink" class="ic" aria-label="View PDF page" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="ic" aria-label="Close" id="closeDialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div><div class="dbody"><img loading="lazy" decoding="async" alt=""></div></dialog><footer class="sitefoot"><div class="sitefoot-in"><span>Yu Liang &nbsp;/&nbsp; StemMatching</span><a class="top-jump" href="#top">Back to top <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16m-6-10 6-6 6 6"/></svg></a><a class="next-project" href="/motionx/">Next &nbsp; MotionX <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></footer></body></html>

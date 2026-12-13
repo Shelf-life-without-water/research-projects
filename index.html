@@ -1,11 +1,78 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Research project pages and papers by Yu Liang in audio, music, and visual reconstruction."><title>Research projects · Yu Liang</title>
-<style>
-:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#111214;color:#f4f2ec}*{box-sizing:border-box}body{margin:0}main{width:min(1190px,92vw);margin:clamp(3rem,10vh,8rem) auto}header{border-bottom:1px solid #3b3c40;padding-bottom:2rem;margin-bottom:3rem}header p{font:1rem Georgia,serif;color:#c5c2bb;margin:0 0 1rem}h1{font:normal clamp(3.1rem,7vw,6.2rem)/.96 Georgia,serif;letter-spacing:-.06em;margin:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem}article{display:flex;flex-direction:column}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #a4f1d0;outline-offset:4px}.visual{display:block;height:clamp(150px,20vw,225px);background:#101821;overflow:hidden}.visual img{width:100%;height:100%;object-fit:cover;transition:transform .3s}@media(hover:hover){.visual:hover img{transform:scale(1.03)}}h2{font-size:1.65rem;letter-spacing:-.04em;margin:1.1rem 0 .3rem}article p{margin:0;color:#c3c3c7;line-height:1.5;font-size:1rem}.links{display:flex;gap:1.2rem;margin-top:1rem}.links a{font-size:.95rem;text-decoration:underline;text-underline-offset:.22em}@media(min-width:741px) and (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.5rem}}@media(max-width:740px){.grid{grid-template-columns:1fr;gap:2.8rem}.visual{height:clamp(160px,52vw,300px)}}@media(prefers-reduced-motion:reduce){.visual img{transition:none}}
-.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1rem}.masthead p{margin:0}.masthead a{font-size:1rem;text-decoration:underline;text-underline-offset:.22em}
-</style></head><body><main><header><div class="masthead"><p>Yu Liang</p><nav aria-label="Site navigation"><a href="papers/">Papers</a></nav></div><h1>Research projects</h1></header><section class="grid" aria-label="Projects">
-<article><a class="visual" href="cv-links/audio-encoder-project/" aria-label="SAMP project page"><img src="samp/spectrum.webp" alt=""></a><h2>SAMP</h2><p>Learning Audio Representations through Shared Alignment and Masked Prediction</p><div class="links"><a href="cv-links/audio-encoder-project/">Project page</a><a href="cv-links/audio-encoder-pdf/">Paper PDF</a></div></article>
-<article><a class="visual" href="cv-links/stemmatching-project/" aria-label="StemMatching project page"><img src="stemmatching/assets/spectrum.webp" alt=""></a><h2>StemMatching</h2><p>Hierarchical Flow Matching for Multi-Track Music Generation</p><div class="links"><a href="cv-links/stemmatching-project/">Project page</a><a href="cv-links/stemmatching-pdf/">Paper PDF</a></div></article>
-<article><a class="visual" href="cv-links/motionx-project/" aria-label="MotionX project page"><img src="motionx/assets/vehicle-scene.webp" alt=""></a><h2>MotionX</h2><p>Motion Deblurring through Exposure Decomposition</p><div class="links"><a href="cv-links/motionx-project/">Project page</a><a href="cv-links/motionx-pdf/">Paper PDF</a></div></article>
-<article><a class="visual" href="cv-links/talking-head-project/" aria-label="Faces in Conversation project page"><img src="interactive/cover-headscans.webp?v=4" alt=""></a><h2>Faces in Conversation</h2><p>Modeling facial responses as a conversation moves from listening to speaking.</p><div class="links"><a href="cv-links/talking-head-project/">Project page</a><a href="cv-links/talking-head-dataset/">Reference clips</a></div></article>
-</section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yu Liang · Research projects</title>
+  <meta name="description" content="Yu Liang’s research on audio representation learning, multi-track music generation, motion deblurring and 3D facial reactions.">
+  <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/research/mark.svg?v=5303cb7dd4" type="image/svg+xml">
+<link rel="canonical" href="https://www.yuliangresearch.com/">
+<meta property="og:title" content="Yu Liang · Research projects">
+<meta property="og:description" content="Yu Liang’s research on audio representation learning, multi-track music generation, motion deblurring and 3D facial reactions.">
+<meta property="og:url" content="https://www.yuliangresearch.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yu Liang Research">
+<meta property="og:image" content="https://www.yuliangresearch.com/research/covers/samp.webp?v=e434f4c2d4">
+<link rel="stylesheet" href="/research/type.css?v=b3384af712">
+  <link rel="stylesheet" href="/research/core.css?v=c5e07be1d9">
+  <link rel="stylesheet" href="/research/overview.css?v=c646d7aaa5">
+</head>
+<body id="top">
+  <a class="skip-main" href="#projects">Skip to projects</a>
+  <header class="sitebar"><div class="sitebar-in">
+    <a href="/" class="id-logo"><svg viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"  aria-hidden="true"><path d="M13 3C7 2 2 6 2 13s5 12 11 12M21 3c6-1 11 3 11 10s-5 12-11 12" stroke-width="2"/><path d="M9 11v6m4-10v14m4-16v18m4-14v10m4-8v6" stroke-width="2"/></svg>Yu Liang<i></i><span>Research</span></a>
+    <nav class="site-links" aria-label="Site navigation"><a aria-current="page" href="/">Overview</a><a href="/papers/">Papers</a></nav>
+  </div></header>
+  <main class="wrap">
+    <header class="intro"><h1>Research <em>projects</em></h1></header>
+    <section class="grid" id="projects" aria-label="Projects">
+      <article aria-labelledby="title-audio-encoder" style="--accent:#225bd9">
+        <a class="primary" href="/samp/" aria-label="SAMP project page">
+          <div class="visual"><img width="1280" height="720" src="/research/covers/samp.webp?v=e434f4c2d4" alt="The log-mel spectrogram of a 4.76-second speech recording."></div>
+          <h2 id="title-audio-encoder"><span>SAMP</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Learning Audio Representations through Shared Alignment and Masked Prediction</p>
+        </a>
+        <div class="resources">
+          <a class="doc" href="/papers/samp.pdf" target="_blank" rel="noopener" aria-label="SAMP PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a>
+          <a href="https://github.com/Shelf-life-without-water/SAMP" target="_blank" rel="noopener" aria-label="SAMP code"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code</a>
+        </div>
+      </article>
+      <article aria-labelledby="title-stemmatching" style="--accent:#6938c8">
+        <a class="primary" href="/stemmatching/" aria-label="StemMatching project page">
+          <div class="visual"><img width="1280" height="720" src="/research/covers/stemmatching.webp?v=d900ab0e07" alt="Four overlapping records represent drums, bass, guitar and piano."></div>
+          <h2 id="title-stemmatching"><span>Stem<em>Matching</em></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Hierarchical Flow Matching for Multi-Track Music Generation</p>
+        </a>
+        <div class="resources">
+          <a class="doc" href="/papers/stemmatching.pdf" target="_blank" rel="noopener" aria-label="StemMatching PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a>
+          <a href="https://github.com/Shelf-life-without-water/research-projects/tree/main/code/StemMatching" target="_blank" rel="noopener" aria-label="StemMatching code"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code</a>
+        </div>
+      </article>
+      <article aria-labelledby="title-motionx" style="--accent:#bb411c">
+        <a class="primary" href="/motionx/" aria-label="MotionX project page">
+          <div class="visual"><img width="1280" height="720" src="/research/covers/motionx.webp?v=3395fe3a8f" alt="A blurred license plate next to the detail recovered by MotionX."></div>
+          <h2 id="title-motionx"><span>Motion<em>X</em></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Motion Deblurring through Exposure Decomposition</p>
+        </a>
+        <div class="resources">
+          <a class="doc" href="https://arxiv.org/pdf/2612.00266v1" target="_blank" rel="noopener" aria-label="MotionX PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a>
+          <a href="https://github.com/Shelf-life-without-water/MotionX" target="_blank" rel="noopener" aria-label="MotionX code"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code</a>
+        </div>
+      </article>
+      <article aria-labelledby="title-talking-head" style="--accent:#225bd9">
+        <a class="primary" href="/interactive/" aria-label="My Face Speaks First. project page">
+          <div class="visual"><img width="1280" height="720" src="/research/covers/talking.svg?v=3925f8a7f9" alt="A speech waveform and two possible timings for a listener’s smile."></div>
+          <h2 id="title-talking-head"><span>My Face <em>Speaks First.</em></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Interactive Emotion Modeling for 3D Talking Heads</p>
+        </a>
+        <div class="resources">
+          <a href="/interactive/dataset/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4h18v16H3zM10 8.5v7l5-3.5z"/></svg>Reference clips</a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="sitefoot"><div class="sitefoot-in">
+    <span>© Yu Liang</span><a href="#top">Back to top <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </div></footer>
+</body></html>

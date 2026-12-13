@@ -1,11 +1,8 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070e19">
-<meta name="description" content="SAMP learns audio representations by aligning shared spectrogram patches and predicting patches visible in just one view. Explore its masks and transfer results.">
-<title>SAMP — Shared Alignment and Masked Prediction</title>
-<link rel="stylesheet" href="./style.css"><script src="./app.js?v=speech1" defer></script>
-<meta name="citation_title" content="Learning Audio Representations through Shared Alignment and Masked Prediction">
+<!doctype html><html lang="en" data-design="a"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAMP · Yu Liang</title>
+<meta name="description" content="Learning Audio Representations through Shared Alignment and Masked Prediction">
 <meta name="citation_author" content="Yu Liang">
 <meta name="citation_author" content="Tiantian Feng">
 <meta name="citation_author" content="Yueqian Lin">
@@ -14,50 +11,111 @@
 <meta name="citation_author" content="Yiran Chen">
 <meta name="citation_author" content="Shrikanth Narayanan">
 <meta name="citation_publication_date" content="2026">
-<meta name="citation_pdf_url" content="https://www.yuliangresearch.com/samp/paper.pdf">
-</head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap navwrap">
-<a class="wordmark" aria-label="SAMP home" href="#main"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>SAMP</a>
-<nav aria-label="Project navigation"><a href="#explorer">Mask explorer</a><a href="#results">Results</a><a class="navpaper" href="../cv-links/audio-encoder-pdf/">Paper </a></nav>
-</div></header>
-<main id="main">
-<section class="hero"><div class="wrap hero-grid">
-<div class="intro"><p class="eyebrow"><span class="mintline"></span>Self-supervised audio learning</p>
-<h1>SAMP</h1><h2 class="paper-title">Learning Audio Representations through Shared Alignment and Masked Prediction</h2>
-<p class="authors"><span>Yu Liang<sup>1</sup></span>, <span>Tiantian Feng<sup>2</sup></span>, <span>Yueqian Lin<sup>1</sup></span>, <span>Lixun Zhang<sup>1</sup></span>, <span>Lichen Zhu<sup>1</sup></span>, <span>Yiran Chen<sup>1</sup></span>, <span>Shrikanth Narayanan<sup>2</sup></span></p>
-<p class="affiliations"><span><sup>1</sup> Duke University</span><span><sup>2</sup> University of Southern California</span></p>
-<div class="actions"><a class="button paperbutton" href="../cv-links/audio-encoder-pdf/">Read paper </a><a class="button outline" href="../cv-links/audio-encoder-code/">Code</a><a class="button outline" href="#explorer">Explore masks</a></div>
+<meta name="citation_pdf_url" content="https://www.yuliangresearch.com/papers/samp.pdf">
+<meta name="citation_title" content="Learning Audio Representations through Shared Alignment and Masked Prediction">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/research/mark.svg?v=5303cb7dd4" type="image/svg+xml">
+<link rel="canonical" href="https://www.yuliangresearch.com/samp/">
+<meta property="og:title" content="SAMP · Yu Liang">
+<meta property="og:description" content="Learning Audio Representations through Shared Alignment and Masked Prediction">
+<meta property="og:url" content="https://www.yuliangresearch.com/samp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yu Liang Research">
+<meta property="og:image" content="https://www.yuliangresearch.com/research/covers/samp.webp?v=e434f4c2d4">
+<link rel="stylesheet" href="/research/type.css?v=b3384af712">
+<link rel="stylesheet" href="/research/core.css?v=c5e07be1d9">
+<link rel="stylesheet" href="/samp/project.css?v=521f2c31f2">
+<script src="/samp/project.js?v=af8f57a606" defer></script>
+<script src="/research/navigation.js?v=12de514d55" defer></script>
+</head>
+<body id="top" class="encoder"><a href="#main" class="skip-main">Skip to content</a>
+<header class="sitebar"><div class="sitebar-in"><a href="/" class="id-logo"><svg viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"  aria-hidden="true"><path d="M13 3C7 2 2 6 2 13s5 12 11 12M21 3c6-1 11 3 11 10s-5 12-11 12" stroke-width="2"/><path d="M9 11v6m4-10v14m4-16v18m4-14v10m4-8v6" stroke-width="2"/></svg>Yu Liang<i></i><span>Research</span></a>
+ <nav class="site-links" aria-label="On this page"><a href="#method">Method</a><a href="#masks">Mask explorer</a><a href="#results">Results</a><a href="#analysis">Analysis</a></nav>
+ <div class="pick-holder"><button type="button" class="pick" aria-expanded="false" aria-controls="projects"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> All projects</button>
+ <div class="choice" id="projects" hidden><div class="subnav"><a href="#method">Method</a><a href="#masks">Mask explorer</a><a href="#results">Results</a><a href="#analysis">Analysis</a></div><a href="/samp/" aria-current="page"><span class="proj-symbol" style="--s:#eef4ff;--a:#2456dc"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg></span><span><b>SAMP</b><small>Audio representation learning</small></span><span class="check"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12l5 5L20 6"/></svg></span></a><a href="/stemmatching/"><span class="proj-symbol" style="--s:#f5f0ff;--a:#6938c8"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 18V5l12-2v13M9 18a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0M21 16a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0"/></svg></span><span><b>StemMatching</b><small>Multi-track music generation</small></span></a><a href="/motionx/"><span class="proj-symbol" style="--s:#fff3eb;--a:#c44920"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M1 8h5m-3 4h3m-5 4h5M9 3h13v18H9zM9 17l5-5 3 3 2-2 3 3"/></svg></span><span><b>MotionX</b><small>Motion deblurring</small></span></a><a href="/interactive/"><span class="proj-symbol" style="--s:#edf4ff;--a:#2259ce"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 4h18v13H9l-6 4zM7 10v2m3-4v6m4-6v6m3-4v2"/></svg></span><span><b>My Face Speaks First.</b><small>Interactive facial responses</small></span></a></div></div></div></header><main id="main" class="sheet"><div class="hero wrap"><div class="hero-text">
+ <div class="kicker">Self-supervised audio<span></span>Preprint 2026</div>
+ <h1 aria-label="SAMP">SAMP<span class="patch" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></h1><h2>Learning Audio Representations through Shared Alignment and Masked Prediction</h2>
+ <div class="authors"><span><b>Yu Liang</b><sup>1</sup>,</span> <span>Tiantian Feng<sup>2</sup>,</span> <span>Yueqian Lin<sup>1</sup>,</span> <span>Lixun Zhang<sup>1</sup>,</span> <span>Lichen Zhu<sup>1</sup>,</span> <span>Yiran Chen<sup>1</sup>,</span> <span>Shrikanth Narayanan<sup>2</sup></span></div><div class="aff"><span><sup>1</sup>Duke University</span><span><sup>2</sup>University of Southern California</span></div>
+ <div class="actions"><a class="pill main" href="https://www.yuliangresearch.com/papers/samp.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8 12h8m-8 4h6"/></svg>PDF</a><a class="pill" href="https://github.com/Shelf-life-without-water/SAMP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code</a><a class="text-btn" href="#masks">Explore masks<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div></div>
+ <div class="hero-art"><div class="mel-chart">
+  <div class="mel-meta"><h3 class="mel-title">Log-mel spectrogram</h3><div class="mel-scale" aria-label="Power relative to the peak, from minus 60 to 0 decibels">−60<span></span>0 dB</div></div>
+  <div class="mel-plane">
+    <div class="hz-axis" aria-hidden="true"><span style="bottom:100%">8 kHz</span><span style="bottom:75.565%">4</span><span style="bottom:53.569%">2</span><span style="bottom:35.21%">1</span><span style="bottom:21.389%">0.5</span><span style="bottom:0">0</span></div>
+    <div class="surface">
+      <img fetchpriority="high" alt="The speech sample over 4.76 seconds. Frequency increases from 0 to 8 kHz vertically. Darker blue indicates more energy." src="/samp/figures/logmel.png?v=ee80fafe9f">
+      <span class="beam" hidden></span>
+      <input type="range" aria-label="Seek on the spectrogram" min="0" max="4.755" value="0" step=".005" class="progress">
+    </div>
+    <div class="seconds-axis" aria-hidden="true"><span>0</span><span style="left:21.03049%">1</span><span style="left:42.06099%">2</span><span style="left:63.09148%">3</span><span style="left:84.12198%">4</span><span>4.76 s</span></div>
+  </div>
 </div>
-<figure class="signal"><div class="signal-head"><span>Log-mel spectrogram</span><span>16 kHz · mono</span></div>
-<div class="plot"><img src="./speech-log-mel.webp" width="1186" height="520" alt="Log-mel spectrogram of an English narrator reading a sentence, with a brief pause between clauses."><div class="scan" hidden aria-hidden="true"></div></div>
-<div class="audio-strip"><button id="play" type="button" title="Play the speech recording" aria-label="Play the speech recording"><span class="play-icon" aria-hidden="true"></span></button>
-<label class="sr" for="seek">Audio playback position</label><input id="seek" class="seek" type="range" min="0" max="4.755" step=".005" value="0" aria-valuetext="0.00 seconds"><output id="clock" for="seek">0.00 / 4.75 s</output></div>
-<audio id="sound" src="./speech-example.wav" preload="metadata" aria-describedby="audio-transcript"></audio><span id="audio-transcript" class="sr">The little girl had been asleep, but she heard the raps and opened the door.</span></figure>
-</div></section>
-<section class="section explorer" id="explorer"><div class="wrap">
-<div class="section-head"><div><p class="eyebrow"><span class="mintline"></span>Training objective</p><h2>Mask explorer</h2></div>
-<p>Two masks select different parts of one recording. SAMP aligns the patches both views share and predicts features at coordinates visible in only one view.</p></div>
-<div class="instrument">
-<div class="settings">
-<div class="setting"><label for="time-count">Time positions retained</label><output id="time-value" for="time-count">25 / 64</output><input id="time-count" type="range" min="1" max="64" value="25"></div>
-<div class="setting"><label for="freq-count">Frequency bands retained</label><output id="freq-value" for="freq-count">4 / 8</output><input id="freq-count" type="range" min="1" max="8" value="4"></div>
-<div class="controls"><button class="resample" id="resample" type="button">Resample masks</button><button class="restore" id="restore" type="button">Paper settings</button></div>
-</div>
-<div class="views"><div class="view-card"><h3>Temporal view</h3><canvas id="temporal" role="img" aria-label="Illustration of time columns visible in the temporal view"></canvas></div><div class="view-card"><h3>Frequency view</h3><canvas id="frequency" role="img" aria-label="Illustration of frequency bands visible in the frequency view"></canvas></div></div>
-<div class="union"><div class="grid-caption"><h3>Supervision map</h3><span>64 time positions × 8 frequency bands</span></div><canvas class="map" id="map" role="img" aria-label="Supervision roles of 512 time–frequency patches"></canvas>
-<div class="legend" aria-live="polite">
-<div><i class="sw shared"></i><span>Align both views</span><strong id="shared">100</strong></div>
-<div><i class="sw predtime"></i><span>Temporal view predicts</span><strong id="predtime">156</strong></div>
-<div><i class="sw predfreq"></i><span>Frequency view predicts</span><strong id="predfreq">100</strong></div>
-<div><i class="sw hidden-swatch"></i><span>Hidden in both</span><strong id="hidden">156</strong></div>
-</div></div></div>
-<div class="explanation"><div><h3>Shared alignment</h3><p>Each view passes through the same encoder. The two recording embeddings pool tokens at matching visible coordinates.</p></div><div><h3>Masked prediction</h3><p>A fixed teacher reads the full spectrogram. At each one-sided patch, the missing view predicts the teacher features averaged across blocks 8, 10, and 12.</p></div></div>
-<p class="source-note">Interactive illustration of the masking rule in Section 3. The paper retains 25 time positions and four frequency bands.</p>
-</div></section>
-<section id="results" class="section results"><div class="wrap"><div class="section-head"><div><p class="eyebrow"><span class="mintline"></span>Evaluation</p><h2>Transfer results</h2></div><div class="switch" aria-label="Evaluation protocol" role="group"><button id="frozen" aria-pressed="true">Frozen encoder</button><button id="tuned" aria-pressed="false">Fine-tuned</button></div></div>
-<p class="protocol" id="protocol" aria-live="polite">A linear classifier reads features from the frozen encoder.</p>
-<table><caption class="sr">SAMP and AudioMosaic downstream transfer results</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Metric</th><th scope="col">AudioMosaic</th><th scope="col">SAMP</th></tr></thead>
-<tbody id="scores"><tr><th scope="row">AudioSet-20K</th><td>mAP</td><td>29.40</td><td>32.21</td></tr><tr><th scope="row">AudioSet-2M</th><td>mAP</td><td>38.33</td><td>39.32</td></tr><tr><th scope="row">ESC-50</th><td>Accuracy</td><td>93.00</td><td>94.85</td></tr></tbody></table><p id="table-note" class="source-note">Scores in percent. Source: Table 2 of the paper.</p></div></section>
-</main><footer><div class="wrap"><span class="wordmark"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>SAMP</span><div><a href="./speech-credits.txt">Audio credit</a><a href="../cv-links/audio-encoder-pdf/">Paper</a></div></div></footer>
-</body></html>
+<audio preload="metadata" id="speech" src="/samp/speech-example.wav"></audio><div class="h-play"><button class="play" aria-label="Play speech recording"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6.8 4.1 20 12 6.8 19.9z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><span class="sample">Speech sample</span><input class="rail progress" type="range" min="0" max="4.755" value="0" step=".005" aria-label="Playback position"><output class="timeclock m-clock"></output></div><p id="soundStatus" class="status" role="status"></p></div></div>
+ <div class="factbar"><div class="wrap facts"><div class="fact"><strong>43.2</strong><p>AudioSet-20K<span>Fine-tuned mAP (%)</span></p></div><div class="fact"><strong>98.1<small>%</small></strong><p>ESC-50<span>Fine-tuned accuracy</span></p></div><div class="fact"><strong>32.21</strong><p>AudioSet-20K<span>Linear probe mAP (%)</span></p></div></div></div><section class="wrap section" id="method"><div class="toprow"><div><div class="over">01 &nbsp; / &nbsp; Method</div><h2 class="s-title">One recording,<br><em>two views.</em></h2></div><p class="lead">A time mask can hide a knock that a frequency mask leaves audible. SAMP aligns the parts of the recording that both views can hear. Where only one view has evidence, the other learns to predict what it missed.</p></div><div class="plate"><figure><button class="figure-open" data-title="Figure 1 · Shared alignment and masked prediction" aria-label="Enlarge Figure 1 · Shared alignment and masked prediction"><img loading="lazy" decoding="async" alt="Two masked views enter a shared encoder. A frozen teacher supplies patch targets from the full spectrogram." src="/samp/figures/fig1.png?v=82142bd5b2"><span class="expand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 3H3v6m12 12h6v-6M3 3l6 6m6 6 6 6M15 3h6v6M9 21H3v-6"/></svg></span></button>
+ <figcaption><b>Figure 1</b> Shared alignment and masked prediction <a href="https://www.yuliangresearch.com/papers/samp.pdf#page=3" rel="noopener" target="_blank">p. 3 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure></div><div class="process"><div class="unit"><b>01</b><h3>Mask by time and frequency</h3><p>A shared ViT-B/16 encoder reads two versions of the same spectrogram. One keeps 25 time positions, the other keeps four frequency bands.</p></div><div class="unit"><b>02</b><h3>Align shared patches</h3><p>Each view pools features only at coordinates visible in both views. A contrastive loss brings these two representations of the recording together.</p></div><div class="unit"><b>03</b><h3>Predict the missing features</h3><p>A fixed AudioMosaic teacher reads the full input. At each one-sided patch, the masked view predicts the average of normalized features from teacher blocks 8, 10 and 12.</p></div></div></section><section id="masks" class="section shaded"><div class="wrap"><div class="toprow"><div><div class="over">02 &nbsp; / &nbsp; Mask explorer</div><h2 class="s-title">Which patches<br><em>teach the encoder?</em></h2></div><p class="lead">Move the sliders to change what each view retains. The bottom grid assigns a training role to each of the 512 positions. Resampling changes their locations while keeping the counts fixed.</p></div><div class="workbench"><div class="masks">
+  <div><label for="timeCount" class="mask-label">Time positions retained <output id="nt"></output></label><input id="timeCount" class="rail" type="range" min="1" max="63" value="25" style="--track-fill:#2488bd"><canvas aria-label="Temporal view"></canvas></div>
+  <div><label for="freqCount" class="mask-label">Frequency bands retained <output id="nf"></output></label><input id="freqCount" class="rail" type="range" min="1" max="7" value="4" style="--track-fill:#d7881f"><canvas aria-label="Frequency view"></canvas></div></div>
+  <div class="matrix"><div class="toolbar"><h3 class="mask-label">Supervision map</h3><div class="controlset"><button class="softbtn" id="newMask"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3.4-1.7 4-3M14 8c1-1.5 2-2 4-2h3m-4-4 4 4-4 4"/></svg>Resample</button><button class="softbtn" id="resetMask"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 5v6h6M3.5 10.5a8.7 8.7 0 1 1 1.2 6"/></svg>Paper settings</button></div></div>
+  <canvas aria-label="Mask overlap and prediction sites"></canvas><div class="legend"><div style="--k:#7b5ac9"><i></i><strong></strong><span>Align both views</span></div><div style="--k:#e3952b"><i></i><strong></strong><span>Time view predicts</span></div><div style="--k:#2488bd"><i></i><strong></strong><span>Frequency view predicts</span></div><div style="--k:#e2e5ef"><i></i><strong></strong><span>Hidden in both</span></div></div></div></div>
+  <details><summary>View the source spectrogram and speech credit</summary><div class="sgram"><div class="spec-img"><img loading="lazy" alt="Log-mel spectrogram of the LibriSpeech utterance" src="/samp/speech-log-mel.webp"><div class="scan" hidden></div></div><div>
+  <p>“The little girl had been asleep, but she heard the raps and opened the door.”</p>
+  <p>John Rose reading <em>Tik-Tok of Oz</em> for LibriVox. The opening graphic plots the log-mel energy of this recording. The mask explorer illustrates the training rule on a 64 × 8 grid.</p><p class="fine">LibriSpeech dev-clean 1272-135031-0003, 16 kHz mono. V. Panayotov, G. Chen, D. Povey and S. Khudanpur. Converted from FLAC to WAV. <a target="_blank" rel="noopener" href="https://www.openslr.org/12/">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p></div></div></details></div></section><section class="wrap section" id="results">
+  <div class="over">03 &nbsp; / &nbsp; Evaluation</div>
+  <h2 class="s-title">Audio and speech <em>benchmarks</em></h2>
+  <div class="tabset" role="group" aria-label="Evaluation protocol">
+    <button type="button" aria-pressed="true" aria-controls="samp-tuning">Fine-tuning</button>
+    <button type="button" aria-pressed="false" aria-controls="samp-frozen">Frozen probes</button>
+    <button type="button" aria-pressed="false" aria-controls="samp-ablation">Ablations</button>
+  </div>
+  <div class="tab-panel" id="samp-tuning">
+    <div class="table-top"><h3>Fine-tuning the full encoder on five tasks</h3><button type="button" class="source" data-table="1">Table 1 ↗</button></div>
+    <div class="table-scroll" role="region" aria-label="Fine-tuning results" tabindex="0">
+      <table aria-label="Selected fine-tuning scores in percent">
+        <thead><tr><th scope="col">Model</th><th scope="col">AudioSet-20K<small>mAP (%)</small></th><th scope="col">AudioSet-2M<small>mAP (%)</small></th><th scope="col">ESC-50<small>Top-1 (%)</small></th><th scope="col">Speech Commands V2<small>Top-1 (%)</small></th><th scope="col">Speech Commands V1<small>Top-1 (%)</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audio-MAE</th><td>37.0</td><td>47.3</td><td>94.1</td><td>98.3</td><td>96.9</td></tr>
+          <tr><th scope="row">EAT</th><td>40.2</td><td>48.6</td><td>95.9</td><td>98.3</td><td aria-label="Not reported">—</td></tr>
+          <tr><th scope="row">SSLAM</th><td>40.9</td><td>50.1<sup>†</sup></td><td>96.2</td><td>98.1</td><td>98.8</td></tr>
+          <tr><th scope="row">BAT</th><td>40.3</td><td>48.9</td><td>96.0</td><td>98.2</td><td>98.8</td></tr>
+          <tr><th scope="row">AudioMosaic</th><td>42.5</td><td>49.1<sup>†</sup></td><td>97.5</td><td>98.4</td><td>99.0</td></tr>
+          <tr class="hot"><th scope="row">SAMP</th><td>43.2</td><td>50.1<sup>†</sup></td><td>98.1</td><td>98.4</td><td>99.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">SAMP matches SSLAM on AudioSet-2M and AudioMosaic on Speech Commands V2. On AudioSet-20K, it leads AudioMosaic by 0.7 mAP points.<br>† We evaluated these three models on the same 18,886 clips. Other baseline scores come from published work. The dash marks an unreported score.</p>
+  </div>
+  <div class="tab-panel" id="samp-frozen" hidden>
+    <div class="table-top"><h3>Linear classifiers on frozen features</h3><button type="button" class="source" data-table="2">Table 2 ↗</button></div>
+    <div class="table-scroll" role="region" aria-label="Frozen linear probe results" tabindex="0">
+      <table aria-label="Frozen linear probe scores in percent">
+        <thead><tr><th scope="col">Encoder</th><th scope="col">AudioSet-20K<small>mAP (%)</small></th><th scope="col">AudioSet-2M<small>mAP (%)</small></th><th scope="col">ESC-50<small>Top-1 (%)</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audio-MAE</th><td>18.3<sup>†</sup></td><td>20.71</td><td>86.9<sup>†</sup></td></tr>
+          <tr><th scope="row">BEATs<sub>iter3</sub></th><td>8.2<sup>†</sup></td><td>29.50</td><td>72.7<sup>†</sup></td></tr>
+          <tr><th scope="row">EAT</th><td>12.5<sup>†</sup></td><td>24.91</td><td>83.5<sup>†</sup></td></tr>
+          <tr><th scope="row">SSLAM</th><td>15.0<sup>†</sup></td><td>24.24</td><td>87.1<sup>†</sup></td></tr>
+          <tr><th scope="row">AudioMosaic</th><td>29.4<sup>†</sup></td><td>38.33</td><td>93.0<sup>†</sup></td></tr>
+          <tr class="hot"><th scope="row">SAMP</th><td>32.21</td><td>39.32</td><td>94.85</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">With the encoder frozen, SAMP exceeds AudioMosaic by 2.81 mAP points on AudioSet-20K and 1.85 accuracy points on ESC-50.<br>† These scores come from Table 2 of Huang et al. (2026). We measured all other scores. ESC-50 accuracy averages five folds.</p>
+  </div>
+  <div class="tab-panel" id="samp-ablation" hidden>
+    <div class="table-top"><h3>Which pretraining choices matter?</h3><button type="button" class="source" data-table="3">Table 3 ↗</button></div>
+    <div class="table-scroll" role="region" aria-label="Component ablations" tabindex="0">
+      <table aria-label="Pretraining ablations evaluated with frozen linear probes">
+        <thead><tr><th scope="col">Variant</th><th scope="col">Shared pool</th><th scope="col">Patch loss</th><th scope="col">Multi-layer target</th><th scope="col">AudioSet-20K<small>mAP (%)</small></th><th scope="col">ESC-50<small>Top-1 (%)</small></th></tr></thead>
+        <tbody>
+          <tr class="hot"><th scope="row">SAMP (full)</th><td>Yes</td><td>Yes</td><td>Yes</td><td>32.21</td><td>94.85</td></tr>
+          <tr><th scope="row">Final-layer teacher</th><td>Yes</td><td>Yes</td><td>No</td><td>31.49</td><td>94.40</td></tr>
+          <tr><th scope="row">Whole view</th><td>No</td><td>Yes</td><td>Yes</td><td>32.10</td><td>94.40</td></tr>
+          <tr><th scope="row">No prediction</th><td>Yes</td><td>No</td><td aria-label="Unused target">—</td><td>31.22</td><td>94.15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Removing patch prediction caused the largest drop on both tasks. On ESC-50, the full model classified 14 more recordings correctly out of 2,000.<br>All variants share the initial training phase and the same number of continued pretraining updates. Scores use frozen linear probes. The dash marks an unused target.</p>
+  </div>
+</section>
+<section id="analysis" class="section shaded"><div class="wrap"><div class="split-evidence "><div class="plate"><figure><button class="figure-open" data-title="Figure 2 · Layer-wise linear probes" aria-label="Enlarge Figure 2 · Layer-wise linear probes"><img loading="lazy" decoding="async" alt="AudioSet-20K mAP for individual layers and two multi-layer readouts." src="/samp/figures/fig2.png?v=6b452c6494"><span class="expand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 3H3v6m12 12h6v-6M3 3l6 6m6 6 6 6M15 3h6v6M9 21H3v-6"/></svg></span></button>
+ <figcaption><b>Figure 2</b> Layer-wise linear probes <a href="https://www.yuliangresearch.com/papers/samp.pdf#page=6" rel="noopener" target="_blank">p. 6 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure></div><div class="align-text"><div class="over">Encoder depth</div><h3>Where does the gain appear?</h3><p>SAMP first overtakes AudioMosaic at layer 7. A linear probe at layer 10 reaches 32.69 mAP. The separate, nonlinear attentive readout combines all 12 layers and reaches 33.54 mAP.</p></div></div><div class="split-evidence flip"><div class="plate"><figure><button class="figure-open" data-title="Figure 3 · Retrieval on ESC-50" aria-label="Enlarge Figure 3 · Retrieval on ESC-50"><img loading="lazy" decoding="async" alt="Recall differences by spectral distance for eight selected sound classes." src="/samp/figures/fig3.png?v=c4d6586aa7"><span class="expand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 3H3v6m12 12h6v-6M3 3l6 6m6 6 6 6M15 3h6v6M9 21H3v-6"/></svg></span></button>
+ <figcaption><b>Figure 3</b> Retrieval on ESC-50 <a href="https://www.yuliangresearch.com/papers/samp.pdf#page=7" rel="noopener" target="_blank">p. 7 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure></div><div class="align-text"><div class="over">Retrieval</div><h3>When similar sounds look different</h3><p>Across all 50 classes, retrieval mAP rises from 59.66% with AudioMosaic to 61.15% with SAMP. For vacuum cleaners, SAMP gains 25.6 recall points among the most spectrally distant pairs. AudioMosaic retrieves more door knocks in every distance group.</p></div></div></div></section></main><dialog id="viewerDialog" aria-labelledby="diagramTitle"><div class="dheader"><h2 id="diagramTitle"></h2><div class="controlset"><button id="zoomToggle" class="ic" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 12h14M12 5v14"/></svg></button><a id="originalLink" class="ic" aria-label="View PDF page" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="ic" aria-label="Close" id="closeDialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div><div class="dbody"><img loading="lazy" decoding="async" alt=""></div></dialog><footer class="sitefoot"><div class="sitefoot-in"><span>Yu Liang &nbsp;/&nbsp; SAMP</span><a class="top-jump" href="#top">Back to top <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16m-6-10 6-6 6 6"/></svg></a><a class="next-project" href="/stemmatching/">Next &nbsp; StemMatching <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></footer></body></html>
